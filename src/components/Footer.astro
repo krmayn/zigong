@@ -28,6 +28,7 @@ const footerLinks = [
       </div>
       <nav class="footer-nav" aria-label={t('nav.menu')}>
         {footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="/archive/">{{ zh: '历史档案', en: 'Historical archive', ja: '歴史資料', ko: '역사 자료', es: 'Archivo histórico', fr: 'Archives historiques' }[locale]}</a>
       </nav>
     </div>
 
