@@ -16,11 +16,14 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 .choices button{background:#fffef9;border:1px solid #bfbfb0;border-radius:4px;color:#145646;cursor:pointer;font:14px system-ui;padding:7px}
 .choices [aria-pressed=true]{background:#164f43;color:white}
 @media(max-width:600px){#places{display:grid;grid-template-columns:1fr 1fr;gap:4px}#places a{font-size:13px;padding:6px}}
+.directory{display:block;overflow:hidden;height:clamp(165px,21vh,220px);background:white}
+.directory img{height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.6);transform-origin:66% 50%}
+.photos{font:15px/1.6 system-ui}
 </style></head><body>
 <nav><a href="/">自贡 · zigong.fyi</a><a href="../">Archive</a><a href="../gallery/">Photographs</a><a href="../sichuan/">Mission book</a></nav>
 <small>今昔地图　 /　 ZIGONG · RONG COUNTY · FUSHUN</small>
 <h1>Zigong then and now</h1>
-<p>Explore nine places through photographs and a street plan from 1909–1920. Select a number to compare the old view with today’s streets.</p>
+<p>Explore ten places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
 <div id="places"><a href="#church"><b>1</b> Church</a>
 <a href="#school"><b>2</b> Girls’ school</a>
 <a href="#hospital"><b>3</b> Renji Hospital</a>
@@ -29,7 +32,8 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <a href="#xiqin"><b>6</b> Xiqin Guild Hall</a>
 <a href="#lingnan"><b>7</b> Lingnan Guild Hall</a>
 <a href="#buddha"><b>8</b> Great Buddha Temple</a>
-<a href="#yuwang"><b>9</b> Yuwang Palace</a></div>
+<a href="#yuwang"><b>9</b> Yuwang Palace</a>
+<a href="#wangjia"><b>10</b> Wangjia Dayuan</a></div>
 <main><div id="map" aria-label="Present-day street map of Zigong"></div>
 <div aria-live="polite"><p id="error" hidden>Map unavailable. Use the Baidu or OpenStreetMap links below.</p>
 <article data-key="church" data-lat="29.350227" data-lon="104.759453">
@@ -94,7 +98,21 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <div class="info"><small>09 &nbsp; / &nbsp; Approximate street · 富顺禹王宫</small>
 <h2>Yuwang Palace</h2><p>A local history of Fushun places the carved gate photographed in 1909 at Duxian Street (都宪街) and Guihua Street (桂花街) in the eastern part of the old town. The record leaves the gate’s fate open.</p>
 <div class="location"><b>Guihua Street, Fushun</b><br>The marker identifies today’s Guihua Street. The exact position of the gateway remains uncertain.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E5%B8%82%E5%AF%8C%E9%A1%BA%E5%8E%BF%E6%A1%82%E8%8A%B1%E8%A1%97&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/901086799">OpenStreetMap ↗</a></div>
-<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-17">Gallery caption</a> · <a href="https://webtv.i2863.com/fssjt/gd/xw/27862056.shtml">Fushun photo history</a> · <a href="https://www.thepaper.cn/newsDetail_forward_8961204">Old town street plan</a></details></div></article></div></main>
+<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-17">Gallery caption</a> · <a href="https://webtv.i2863.com/fssjt/gd/xw/27862056.shtml">Fushun photo history</a> · <a href="https://www.thepaper.cn/newsDetail_forward_8961204">Old town street plan</a></details></div></article>
+<article data-key="wangjia" data-lat="29.320819" data-lon="104.803955">
+<a class="directory" href="../ziliujing/zh/p-183.png" aria-label="Open the full 1916 directory page"><img src="../ziliujing/zh/p-183.png" alt="Wang Hefu’s name in Fu Chongju’s 1916 list of salt furnace operators"></a>
+<div class="info"><small>10 &nbsp; / &nbsp; Restored · 王家大院</small>
+<h2>Wangjia Dayuan</h2>
+<p>Salt merchant Wang Hefu (王和甫) and his brothers built this family compound at Ciba’ao between 1890 and 1896. They named it Zicheng Ancestral Hall (子诚公祠) in memory of their father, Wang Zicheng. The three courtyards later housed a school. Today the restored compound hosts exhibitions.</p>
+<p class="photos"><a href="https://imgpai.thepaper.cn/newpai/image/20241125/517f8b21-881d-4ff4-9d52-1258666933e0.jpg">Before restoration ↗</a> · <a href="https://files.zgm.cn/thumb/85/65/85650b9753aead9cd4a044ad40255eb1.png">Restored courtyard ↗</a></p>
+<div class="location"><b>256 Guyan Avenue · 沿滩区古盐大道256号</b><br>
+<a href="https://api.map.baidu.com/uri/v1/search?query=自贡市沿滩区王家大院&amp;region=自贡市&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://ditu.amap.com/place/B032D00QUB">Amap ↗</a> · <a href="https://www.openstreetmap.org/way/694061031">OpenStreetMap ↗</a></div>
+<details id="wang-records"><summary>Historical records and photographs</summary>
+<p><b>1890–1896 · Construction.</b> <a href="https://m.thepaper.cn/newsDetail_forward_29447812">Huang Niao’s biography of Wang Hefu</a> describes six years of construction at 糍粑坳 and reproduces the undated photograph linked above.</p>
+<p><b>1916 · The salt business.</b> The image above comes from <a href="../ziliujing/#p184">Fu Chongju’s directory, scan 184</a>. Look for 王和甫 in the Dabao district list. The entry records a furnace operator. It gives no residential address.</p>
+<p><b>1911–1939 · The family and the school.</b> A <a href="https://www.zgm.cn/content/691e67d3ded5f">2025 local history</a> reports a raid in 1911, a school established in 1923 and Zicheng Primary School in 1939. It names the founder of the primary school as Wang Tianfeng (王天锋). A <a href="https://www.zgm.cn/content/6678cc85e70b3">2024 account</a> names Wang Tianduo (王天铎) in connection with Zicheng School. Both identify the third son. Whether they describe the same school remains unclear.</p>
+<p><b>2022–2026 · Restoration.</b> Yantan funded repairs in 2022. <a href="https://zigong.scol.com.cn/zigong.scol.com.cn/202412/82861682.html">Sichuan Online</a> reported the historic buildings repaired by December 2024. <a href="https://www.zgm.cn/content/69ecb5a7383ca">Zigong’s 2026 photo report</a> shows the restored compound and exhibitions.</p>
+</details></div></article></div></main>
 <footer>Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -128,7 +146,7 @@ function select(){
  }
  if(!map)return
  map.invalidateSize({pan:false})
- map.setView(points[index],[3,7,8].includes(index)?16:15,{animate:false})
+ map.setView(points[index],index===9?17:[3,7,8].includes(index)?16:15,{animate:false})
  markers.forEach((m,i)=>{
   m.getElement().classList.toggle('active',i===index)
   m.setZIndexOffset(i===index?100:0)
