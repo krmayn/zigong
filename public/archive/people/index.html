@@ -5,8 +5,8 @@
 @media(max-width:780px){.grid{display:block}form{grid-template-columns:minmax(0,1fr) auto}input{grid-column:1/-1}article{scroll-margin-top:165px}header{padding:1.75em 0 1em}nav{font-size:.8em}nav a:first-child{width:100%}select,button,input{padding:.45em}}
 .zh article>p:not([lang=zh]),.zh header>p:not([lang=zh]),.zh header>div[lang=zh]{display:none}
 .zh article p[lang=zh]{line-height:1.9}
-</style>
-<nav><a href="../">← Zigong archive 自贡档案</a><a href="../reader/">Reader 选读</a><a href="../reader/#names">Place names 地名</a><a href="people.csv" download>CSV ↓</a><button id="language">中文</button></nav>
+html:lang(fr){overflow-wrap:anywhere}html:lang(fr) [lang=zh]{display:none}</style>
+<nav><a href="../">← Zigong archive 自贡档案</a><a href="../reader/">Reader 选读</a><a href="../reader/#names">Place names 地名</a><a href="people.csv" download>CSV ↓</a><button id="french" lang="fr">Français</button><button id="language">中文</button></nav>
 <header><div lang="zh">自贡史料人物索引</div><h1>People in the Zigong archives</h1>
 <p>Who wrote the county histories? Look for <b>修</b> beside the officials who oversaw a revision and <b>纂</b> beside the scholars who compiled the text. Some did both. Dates refer to the project, event or edition, including later reprints.</p>
 <p lang="zh">方志署名中，“修”一般指主持修志，“纂”指编写志书，也有人兼任。所列年代指修志、事件或版本时间，包括后来的重印本。</p>
@@ -357,12 +357,12 @@
 </div></section>
 </main>
 <footer><a href="../">Source catalogue 史料目录</a><a href="people.csv" download>Download directory 下载人物索引 ↓</a><a href="#">Back to top 回到顶部 ↑</a></footer>
-<script src="../reading.js"></script><script>
+<script src="fr.js"></script><script src="../reading.js"></script><script>
 const form=document.querySelector('form'),input=form.querySelector('input'),role=form.querySelector('select'),count=form.querySelector('output')
 const groups=[...document.querySelectorAll('section')],cards=[...document.querySelectorAll('article')]
 for(const group of groups)role.add(new Option(group.querySelector('h2').textContent,group.id))
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'.\s-]/g,'')
-const index=cards.map(a=>fold(a.textContent))
+const index=cards.map((a,i)=>fold(a.textContent+" "+editionFR.sections["article p:not([lang])"][i]))
 let source=new URLSearchParams(location.search).get('source')
 if(!cards.some(a=>a.dataset.source===source))source=null
 function update(){
@@ -373,7 +373,7 @@ function update(){
   if(!a.hidden)n++
  })
  groups.forEach(g=>g.hidden=!g.querySelector('article:not([hidden])'))
- count.textContent=document.body.classList.contains('zh')?(source?'同书 · ':'')+(n?n+' / '+cards.length+' 人':'无结果'):(source?'One work 同书 · ':'')+(n?n+' / '+cards.length+' people 人':'No matches 无结果')
+ count.textContent=document.documentElement.lang==='fr'?(source?'Même ouvrage · ':'')+(n?n+' / '+cards.length+' personnes':'Aucun résultat'):document.body.classList.contains('zh')?(source?'同书 · ':'')+(n?n+' / '+cards.length+' 人':'无结果'):(source?'One work 同书 · ':'')+(n?n+' / '+cards.length+' people 人':'No matches 无结果')
 }
 form.hidden=false
 form.oninput=update
@@ -384,8 +384,9 @@ form.onreset=e=>{
 }
 const toggle=document.getElementById('language')
 const labels=[...document.querySelectorAll('nav a,header h1,.row a,h2,option,form button,footer a,.links a')].map(el=>[el,el.textContent])
-function display(mode){
+function render(mode){
  const zh=mode==='zh'
+ document.getElementById('french').textContent=mode==='fr'?'English + 中文':'Français'
  document.body.classList.toggle('zh',zh)
  document.documentElement.lang=zh?'zh':'en'
  toggle.textContent=zh?'English + 中文':'中文'
@@ -397,5 +398,8 @@ function display(mode){
  update()
 }
 toggle.onclick=()=>switchReading(document.body.classList.contains('zh')?'zhen':'zh',display)
+document.getElementById('french').onclick=()=>switchReading(document.documentElement.lang==='fr'?'zhen':'fr',display)
+const localize=frenchEdition(render,['fr'])
+function display(mode){localize(mode);update()}
 display(initialReading('zhen'))
 </script></html>
