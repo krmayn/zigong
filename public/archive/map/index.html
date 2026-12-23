@@ -3,6 +3,7 @@
 <title>Zigong then and now · Historical map</title>
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
+.selected:not(:empty){display:block;margin:10px 16px 0}
 *{box-sizing:border-box}body{max-width:1450px;padding:0 4vw 32px;margin:auto;background:#faf8f1;color:#24352e;font:17px/1.48 Georgia,serif}
 nav,small,.location,details,footer,#places,#error{font:15px/1.5 system-ui}nav{border-top:5px solid #963820;padding:17px 0;display:flex;gap:18px;flex-wrap:wrap}
 a{color:#145646;text-underline-offset:4px}h1,h2{margin:0;font-weight:400;line-height:1.12}h1{font-size:clamp(39px,5vw,73px);letter-spacing:-.035em}h2{font-size:clamp(27px,2.4vw,40px);margin-top:4px}small{color:#913821;font-weight:600}
@@ -24,7 +25,7 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <nav><a href="/">自贡 · zigong.fyi</a><a href="../">Archive</a><a href="../gallery/">Photographs</a><a href="../sichuan/">Mission book</a></nav>
 <small>今昔地图　 /　 ZIGONG · RONG COUNTY · FUSHUN</small>
 <h1>Zigong then and now</h1>
-<p>Explore twelve places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
+<p>Explore sixteen places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
 <div id="places"><a href="#church"><b>1</b> Church</a>
 <a href="#school"><b>2</b> Girls’ school</a>
 <a href="#hospital"><b>3</b> Renji Hospital</a>
@@ -36,7 +37,11 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <a href="#yuwang"><b>9</b> Yuwang Palace</a>
 <a href="#wangjia"><b>10</b> Wangjia Dayuan</a>
 <a href="#zhangjia"><b>11</b> Zhang Family Garden</a>
-<a href="#zhangjiatuo"><b>12</b> Zhangjiatuo 张家沱</a></div>
+<a href="#zhangjiatuo"><b>12</b> Zhangjiatuo 张家沱</a>
+<a href="#aiye"><b>13</b> Aiye 艾叶</a>
+<a href="#daan"><b>14</b> Da’an 大安</a>
+<a href="#guojiaao"><b>15</b> Guojia’ao 郭家坳</a>
+<a href="#xinqiao"><b>16</b> New Bridge 新桥</a></div>
 <main><div id="map" aria-label="Present-day street map of Zigong"></div>
 <div aria-live="polite"><p id="error" hidden>Map unavailable. Use the Baidu or OpenStreetMap links below.</p>
 <article data-key="church" data-lat="29.350227" data-lon="104.759453">
@@ -62,18 +67,18 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <a href="../gallery/#view-66">Gallery</a> · <a href="../sichuan/#scan-397">Our West China Mission, p. 393</a> · <a href="https://www.sohu.com/a/474605731_121123711">Ward photographs and 1975 account</a> · <a href="https://www.sohu.com/a/427572751_245023">Doctors’ house and 1976 account</a></details></div></article>
 <article data-key="rong" data-lat="29.462106" data-lon="104.413088">
 <a href="../gallery/mission-203.jpg"><img src="../gallery/mission-203.jpg" alt="Rong County General Hospital, published in 1920"></a>
-<div class="choices"><button type="button" data-src="../gallery/mission-203.jpg" data-view="60" data-alt="Rong County General Hospital" aria-pressed="true">1920 book</button><button type="button" data-src="../gallery/zg34.jpg" data-view="21" data-alt="The hospital from the city wall" aria-pressed="false">1913 · City wall</button><button type="button" data-src="../gallery/zg33.jpg" data-view="22" data-alt="The women’s hospital" aria-pressed="false">1914 · Women’s ward</button><button type="button" data-src="../gallery/zg35.jpg" data-view="23" data-alt="Hospital buildings" aria-pressed="false">1914 · Grounds</button></div><div class="info"><small>04 &nbsp; / &nbsp; Survival unknown · 荣县仁济医院</small>
+<div class="choices"><button type="button" data-src="../gallery/mission-203.jpg" data-view="60" data-alt="Rong County General Hospital" aria-pressed="true">1920 book</button><button type="button" data-src="../gallery/zg34.jpg" data-view="21" data-alt="The hospital from the city wall" aria-pressed="false">1913 · City wall</button><button type="button" data-src="../gallery/zg33.jpg" data-view="22" data-alt="The women’s hospital" aria-pressed="false">1914 · Women’s ward</button><button type="button" data-src="../gallery/zg35.jpg" data-view="23" data-alt="Hospital buildings" aria-pressed="false">1914 · Grounds</button><button type="button" data-src="../gallery/zg31.jpg" data-view="10" data-alt="Raising a hospital roof beam" aria-pressed="false">Roof beam</button><button type="button" data-src="../gallery/zg32.jpg" data-view="11" data-alt="Levelling the hospital grounds" aria-pressed="false">Grounds</button><button type="button" data-src="../gallery/zg47.jpg" data-view="105" data-alt="Renji Hospital staff" aria-pressed="false">1940 staff</button></div><small class="selected"></small><div class="info"><small>04 &nbsp; / &nbsp; Survival unknown · 荣县仁济医院</small>
 <h2>Rong County General Hospital</h2><p>The mission hospital opened in 1914 and became Rong County People’s Hospital (荣县人民医院) in 1956. The hospital lists a north campus at 207 North Street (北街207号). Whether any of the buildings pictured here survive remains unclear.</p>
 <div class="location">Present north campus in Rong County, a reference point for the original hospital on Qingfu Hill.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%8D%A3%E5%8E%BF%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2%E5%9F%8E%E5%8C%97%E9%99%A2%E5%8C%BA%E5%8C%97%E8%A1%97207%E5%8F%B7&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/1383927900">OpenStreetMap ↗</a></div>
 <details><summary>Photograph and sources</summary>
 <a class="credit" href="../gallery/#view-60">Gallery</a> · <a href="../sichuan/#scan-203">Our West China Mission, p. 199</a> · <a href="https://www.zgrxrmyy.cn/M/Hospital/History.html">Hospital history</a> · <a href="https://www.zgrxrmyy.cn/M/yzb.html">Campus addresses</a> · <a href="https://www.myhxf.org/documents/rongxian-huaxi.htm">Original location</a></details></div></article>
 <article data-key="wangye" data-lat="29.349159" data-lon="104.767733">
 <a href="../gallery/fu-4.jpg"><img src="../gallery/fu-4.jpg" alt="Wangye Temple (王爷庙) and its surroundings"></a>
-<div class="choices"><button type="button" data-src="../gallery/fu-4.jpg" data-view="74" data-alt="Wangye Temple (王爷庙) and its surroundings" aria-pressed="true">1916 · Temple</button><button type="button" data-src="../gallery/sg-057.jpg" data-view="40" data-alt="A bend below Wangye Temple and brine lifting" aria-pressed="false">1919 · River bend</button></div>
-<div class="info"><small>05 &nbsp; / &nbsp; Standing · 沙湾王爷庙</small>
+<div class="choices"><button type="button" data-src="../gallery/fu-4.jpg" data-view="74" data-alt="Wangye Temple (王爷庙) and its surroundings" aria-pressed="true">1916 · Temple</button><button type="button" data-src="../gallery/zg11.jpg" data-view="89" data-alt="Wangye Temple on the Fuxi River" aria-pressed="false">1929</button><button type="button" data-src="../gallery/zg12.jpg" data-view="90" data-alt="Wangye Temple from above" aria-pressed="false">1938</button><button type="button" data-src="../gallery/fu-5.jpg" data-view="75" data-alt="Shawan (沙湾)" aria-pressed="false">Shawan</button><button type="button" data-src="../gallery/sg-063.jpg" data-view="46" data-alt="Storage along the river at Shawan" aria-pressed="false">Warehouses</button><button type="button" data-src="../gallery/sg-066.jpg" data-view="49" data-alt="Warehouses and stockpiled salt" aria-pressed="false">Guanwai</button><button type="button" data-src="../gallery/sg-070.jpg" data-view="53" data-alt="Salt boats moored along the bank" aria-pressed="false">Boats</button><button type="button" data-src="../gallery/sg-071.jpg" data-view="54" data-alt="An inspection station and a river weir" aria-pressed="false">Inspection</button></div>
+<small class="selected"></small><div class="info"><small>05 &nbsp; / &nbsp; Standing · 沙湾王爷庙</small>
 <h2>Wangye Temple</h2><p>Salt shippers paid for this temple at the bend in the Fuxi River. Its stage, courtyard and main hall still follow a single axis. Sichuan listed it for provincial protection in 1988. Compare the roofline in the 1916 view with the riverfront today.</p>
-<div class="location"><b>Shawan riverfront, Ziliujing</b><br>Temple grounds on the riverbank. The 1919 plate shows the bend below the temple.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E6%B2%99%E6%B9%BE%E7%8E%8B%E7%88%B7%E5%BA%99&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/660089511">OpenStreetMap ↗</a></div>
-<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-74">Gallery caption</a> · <a href="https://www.zgm.cn/content/66cabce45a996">Riverfront photographs and history</a> · <a href="https://www.zgm.cn/html/a/2014/1107/45804.html">The riverside stage</a></details></div></article>
+<div class="location"><b>Shawan riverfront, Ziliujing</b><br>Temple grounds on the riverbank. The Shawan views show the surrounding riverfront. Guanwai extended from here to Dongxingsi. Compare <a href="#aiye">the other Wangye Temple at Aiyetan</a>.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E6%B2%99%E6%B9%BE%E7%8E%8B%E7%88%B7%E5%BA%99&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/660089511">OpenStreetMap ↗</a></div>
+<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-74">Gallery caption</a> · <a href="https://www.zgm.cn/content/66cabce45a996">Riverfront photographs and history</a> · <a href="https://dp.zgm.cn/show/18412">Guanwai wharves</a> · <a href="https://www.zgm.cn/html/a/2014/1107/45804.html">The riverside stage</a></details></div></article>
 <article data-key="xiqin" data-lat="29.351698" data-lon="104.768448">
 <a href="../ziliujing/map-11.png"><img src="../ziliujing/map-11.png" alt="Fu Chongju’s 1916 street plan"></a>
 
@@ -154,8 +159,28 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <p><a href="../zhangjiatuo/">Compare the photographs and records →</a></p>
 <div class="location"><b>Fuxi River · 自流井区富台山下</b><br>The marker shows the river bend. The compound’s location remains unknown.<br>
 <a href="https://api.map.baidu.com/uri/v1/search?query=自贡市自流井区张家沱码头&amp;region=自贡市&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/#map=17/29.34765/104.75915">OpenStreetMap ↗</a></div>
-<details><summary>Photograph and sources</summary><a href="../gallery/#view-47">1919 plate</a> · <a href="../ziliujing/#p34">1916 river route</a> · <a href="https://m.thepaper.cn/newsDetail_forward_29975438">Gazetteer office account</a></details></div></article></div></main>
-<footer>Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<details><summary>Photograph and sources</summary><a href="../gallery/#view-47">1919 plate</a> · <a href="../ziliujing/#p34">1916 river route</a> · <a href="https://m.thepaper.cn/newsDetail_forward_29975438">Gazetteer office account</a></details></div></article>
+<article data-key="aiye" data-lat="29.35715" data-lon="104.6792">
+<a href="../gallery/sg-057.jpg"><img src="../gallery/sg-057.jpg" alt="Aiyetan river bend and Guojia’ao brine lifting"></a>
+<div class="choices"><button type="button" data-src="../gallery/sg-057.jpg" data-view="40" data-alt="Aiyetan river bend and Guojia’ao brine lifting" aria-pressed="true">Temple bend</button><button type="button" data-src="../gallery/sg-056.jpg" data-view="39" data-alt="Huangshikan wells and a riverside street" aria-pressed="false">Tuowan street</button><button type="button" data-src="../gallery/sg-062.jpg" data-view="45" data-alt="Horse power and bank-side machinery" aria-pressed="false">Yangliutuo</button></div>
+<small class="selected"></small><div class="info"><small>13 · Area marker / Aiye 艾叶</small><h2>Aiyetan on the Xushui River</h2><p>Read the top line of the 1919 temple plate from right to left. It begins with 貢井艾葉灘, fixing the bend at Aiye in Gongjing. The lower view belongs to <a href="#guojiaao">Guojia’ao</a>. In the street and machinery plates look at the lower photographs. The marker locates Aiye old town.</p>
+<div class="location"><a class="credit" href="../gallery/#view-40">Selected view and caption →</a> · <a href="https://www.openstreetmap.org/way/805389290">OpenStreetMap ↗</a> · <a href="https://www.zgtour.com.cn/home/index/news.html?date=20251013&amp;id=3075">Aiye today</a></div></div></article>
+<article data-key="daan" data-lat="29.37377" data-lon="104.78268">
+<a href="../gallery/zg16.jpg"><img src="../gallery/zg16.jpg" alt="The entrance to the salt market"></a>
+<div class="choices"><button type="button" data-src="../gallery/zg16.jpg" data-view="94" data-alt="The entrance to the salt market" aria-pressed="true">Market</button><button type="button" data-src="../gallery/zg17.jpg" data-view="95" data-alt="Wells beside the river" aria-pressed="false">Riverside</button><button type="button" data-src="../gallery/zg18.jpg" data-view="96" data-alt="A field of derricks" aria-pressed="false">Derricks</button><button type="button" data-src="../gallery/zg19.jpg" data-view="97" data-alt="A derrick among tiled roofs" aria-pressed="false">Roofs</button><button type="button" data-src="../gallery/zg20.jpg" data-view="98" data-alt="Inside a drilling rig" aria-pressed="false">Inside</button><button type="button" data-src="../gallery/zg21.jpg" data-view="99" data-alt="Workers at the brine machinery" aria-pressed="false">Machinery</button><button type="button" data-src="../gallery/zg22.jpg" data-view="100" data-alt="Timber lifting towers" aria-pressed="false">Towers</button></div>
+<small class="selected"></small><div class="info"><small>14 · Area marker / Da’an 大安</small><h2>Dafenbao salt market</h2><p>Look for 大坟堡盐垣 above the market entrance. The six well photographs date from October 1929, nearly nine years before the market picture. The district took the name Dawenbao in 1942 and Da’an in 1955. The marker follows Da’an Street. The precise gate and wells are still untraced.</p>
+<div class="location"><a class="credit" href="../gallery/#view-94">Selected view and caption →</a> · <a href="https://www.openstreetmap.org/way/652167833">OpenStreetMap ↗</a> · <a href="https://www.zgdarm.cn/htmls/5O248O2623O5832O1.html">District history</a></div></div></article>
+<article data-key="guojiaao" data-lat="29.35113" data-lon="104.75191">
+<a href="../gallery/guojiaao-1938.jpg"><img src="../gallery/guojiaao-1938.jpg" alt="Looking east over Ziliujing"></a>
+<div class="choices"><button type="button" data-src="../gallery/guojiaao-1938.jpg" data-view="107" data-alt="Looking east over Ziliujing" aria-pressed="true">1938 panorama</button><button type="button" data-src="../gallery/sg-057.jpg" data-view="40" data-alt="Aiyetan river bend and Guojia’ao brine lifting" aria-pressed="false">Brine lifting</button><button type="button" data-src="../gallery/sg-059.jpg" data-view="42" data-alt="Gas escaping from newly opened wells" aria-pressed="false">Gas well</button></div>
+<small class="selected"></small><div class="info"><small>15 · Area marker / Guojia’ao 郭家坳</small><h2>Looking east across the salt field</h2><p>Follow the pipes down the near slope of Sun Mingjing’s 1938 panorama. Chen Xingsheng traced their course and proposed Niushipo as the vantage point. Compare the <a href="../gallery/zigong-1939.jpg">1939 city map detail</a>. The marker locates Guojia’ao Road. Both 1919 plates show Guojia’ao in the lower photograph.</p>
+<div class="location"><a class="credit" href="../gallery/#view-107">Selected view and caption →</a> · <a href="https://www.openstreetmap.org/way/456901327">OpenStreetMap ↗</a> · <a href="https://www.zgm.cn/content/65addb00c62df">Chen’s analysis</a></div></div></article>
+<article data-key="xinqiao" data-lat="29.348902" data-lon="104.758168">
+<a href="../gallery/wu-2.png"><img src="../gallery/wu-2.png" alt="New Bridge and the riverside temples · 新橋與沿河廟宇"></a>
+<div class="choices"><button type="button" data-src="../gallery/wu-2.png" data-view="84" data-alt="New Bridge and the riverside temples · 新橋與沿河廟宇" aria-pressed="true">1872 detail</button><button type="button" data-src="../gallery/wu-map.png" data-view="82" data-alt="Ziliujing and Xiaoxi · 自流井小溪圖" aria-pressed="false">Whole map</button></div>
+<small class="selected"></small><div class="info"><small>16 · Area marker / New Bridge 新桥</small><h2>The crossing above the town</h2><p>Find 新橋 on the 1872 river drawing and compare it with the crossing upstream of Zhangjiatuo. The marker follows today’s New Bridge. The old drawing does not establish that the two spans shared foundations.</p>
+<div class="location"><a class="credit" href="../gallery/#view-84">Selected view and caption →</a> · <a href="https://www.openstreetmap.org/way/347545112">OpenStreetMap ↗</a> · <a href="../wu-dingli/#map">Wu Dingli’s account</a></div></div></article></div></main>
+<footer>Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · <a href="../gallery/locations.csv">Location index ↓</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
 <script src="leaflet/leaflet.js"></script>
 <script>
 const cards=[...document.querySelectorAll('article')]
@@ -168,6 +193,7 @@ for(const button of document.querySelectorAll('.choices button')){
   const img=card.querySelector('img')
   img.src=img.parentNode.href=button.dataset.src
   img.alt=button.dataset.alt
+  if(card.querySelector('.selected'))card.querySelector('.selected').textContent=img.alt
   if(card.querySelector('.image-note')){
    img.parentNode.classList.toggle('plate',button.dataset.src.endsWith('1919-plate-64.jpg'))
    img.parentNode.classList.toggle('directory',button.dataset.src.endsWith('p-183.png'))
@@ -192,7 +218,7 @@ function select(){
  }
  if(!map)return
  map.invalidateSize({pan:false})
- map.setView(points[index],index>=9?17:[3,7,8].includes(index)?16:15,{animate:false})
+ map.setView(points[index],index>=12?15:index>=9?17:[3,7,8].includes(index)?16:15,{animate:false})
  markers.forEach((m,i)=>{
   m.getElement().classList.toggle('active',i===index)
   m.setZIndexOffset(i===index?100:0)
