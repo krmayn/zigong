@@ -24,7 +24,7 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <nav><a href="/">自贡 · zigong.fyi</a><a href="../">Archive</a><a href="../gallery/">Photographs</a><a href="../sichuan/">Mission book</a></nav>
 <small>今昔地图　 /　 ZIGONG · RONG COUNTY · FUSHUN</small>
 <h1>Zigong then and now</h1>
-<p>Explore ten places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
+<p>Explore eleven places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
 <div id="places"><a href="#church"><b>1</b> Church</a>
 <a href="#school"><b>2</b> Girls’ school</a>
 <a href="#hospital"><b>3</b> Renji Hospital</a>
@@ -34,7 +34,8 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <a href="#lingnan"><b>7</b> Lingnan Guild Hall</a>
 <a href="#buddha"><b>8</b> Great Buddha Temple</a>
 <a href="#yuwang"><b>9</b> Yuwang Palace</a>
-<a href="#wangjia"><b>10</b> Wangjia Dayuan</a></div>
+<a href="#wangjia"><b>10</b> Wangjia Dayuan</a>
+<a href="#zhangjia"><b>11</b> Zhang Family Garden</a></div>
 <main><div id="map" aria-label="Present-day street map of Zigong"></div>
 <div aria-live="polite"><p id="error" hidden>Map unavailable. Use the Baidu or OpenStreetMap links below.</p>
 <article data-key="church" data-lat="29.350227" data-lon="104.759453">
@@ -123,7 +124,21 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <p><b>1916 · The salt business.</b> The 1916 register shown here comes from <a href="../ziliujing/#p184">Fu Chongju’s directory, scan 184</a>. Look for 王和甫 in the Dabao district list. The entry records a furnace operator. It gives no residential address.</p>
 <p><b>1911–1939 · The family and the school.</b> A <a href="https://www.zgm.cn/content/691e67d3ded5f">2025 local history</a> reports a raid in 1911, a school established in 1923 and Zicheng Primary School in 1939. It names the founder of the primary school as Wang Tianfeng (王天锋). A <a href="https://www.zgm.cn/content/6678cc85e70b3">2024 account</a> names Wang Tianduo (王天铎) in connection with Zicheng School. Both identify the third son. Whether they describe the same school remains unclear.</p>
 <p><b>2022–2026 · Restoration.</b> Yantan funded repairs in 2022. <a href="https://zigong.scol.com.cn/zigong.scol.com.cn/202412/82861682.html">Sichuan Online</a> reported the historic buildings repaired by December 2024. <a href="https://www.zgm.cn/content/69ecb5a7383ca">Zigong’s 2026 photo report</a> shows the restored compound and exhibitions.</p>
-</details></div></article></div></main>
+</details></div></article>
+<article data-key="zhangjia" data-lat="29.3434634" data-lon="104.7148256">
+<a href="../zhangjia/2012-1.jpg"><img src="../zhangjia/2012-1.jpg" alt="Courtyard of the Zhang Boqing Residence in a 2012 report"></a>
+<div class="choices">
+<button type="button" data-src="../zhangjia/2012-1.jpg" data-alt="Courtyard before major repairs · 自贡网, 2012" aria-pressed="true">2012 · Before</button>
+<button type="button" data-src="../zhangjia/2017-2.jpg" data-alt="Conservators at work · 自贡网, 2017" aria-pressed="false">2017 · Repairs</button>
+<button type="button" data-src="../zhangjia/2023-3.jpg" data-alt="Courtyard after restoration · 自贡网, 2023" aria-pressed="false">2023 · Reopened</button>
+</div>
+<div class="image-note">Courtyard before major repairs · 自贡网, 2012</div>
+<div class="info"><small>11 &nbsp; / &nbsp; Restored · 张伯卿公馆</small>
+<h2>Zhang Family Garden</h2>
+<p>Work on Zhang Boqing’s residence began in 1923. Its grounds became Gongjing People’s Park in 1955. The mansion, known locally as the Roman Building, reopened in September 2023 after seven years of restoration.</p>
+<p><a href="../zhangjia/">Explore all 11 photographs →</a><br><a href="../zhangjia/#1916">What did the 1916 street list say?</a></p>
+<div class="location"><b>2 Qingganglin Road · 贡井区筱溪街青杠林路2号</b><br>
+<a href="https://api.map.baidu.com/uri/v1/search?query=自贡市贡井区张伯卿公馆&amp;region=自贡市&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/node/10774794037">OpenStreetMap ↗</a></div></div></article></div></main>
 <footer>Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -137,7 +152,7 @@ for(const button of document.querySelectorAll('.choices button')){
   const img=card.querySelector('img')
   img.src=img.parentNode.href=button.dataset.src
   img.alt=button.dataset.alt
-  if(card.dataset.key==='wangjia'){
+  if(card.querySelector('.image-note')){
    img.parentNode.classList.toggle('directory',button.dataset.src.endsWith('p-183.png'))
    card.querySelector('.image-note').textContent=img.alt
   }else card.querySelector('.credit').href='../gallery/#view-'+button.dataset.view
@@ -160,7 +175,7 @@ function select(){
  }
  if(!map)return
  map.invalidateSize({pan:false})
- map.setView(points[index],index===9?17:[3,7,8].includes(index)?16:15,{animate:false})
+ map.setView(points[index],index>=9?17:[3,7,8].includes(index)?16:15,{animate:false})
  markers.forEach((m,i)=>{
   m.getElement().classList.toggle('active',i===index)
   m.setZIndexOffset(i===index?100:0)
