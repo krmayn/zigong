@@ -1,5 +1,6 @@
 const editionFR = {
   "labels": {
+    "From the well to the salt pans": "Du puits aux poêles à sel", "Oxen turn the winding drum at lower left. Follow the line to the pulley at the top of the derrick. At right, gas pipes branch out beneath the pans. The margin reads 自流井說 and 四 (four). The exact printing is unknown.": "En bas à gauche, les bœufs font tourner le treuil. Le câble rejoint la poulie au sommet du chevalement. À droite, les conduites de gaz se ramifient sous les poêles. La marge porte le titre 自流井說 et le chiffre 四 (quatre). L’édition exacte reste inconnue.", "Drilling bits and retrieval tools": "Trépans et outils de repêchage", "The hooks and prongs in the upper row retrieve equipment lost down the well. The note at left explains how the smith shapes each tool to fit the object he needs to recover. No edition mark is visible.": "Les crochets et les fourches de la rangée supérieure servent à repêcher les objets tombés dans le puits. Selon la note de gauche, le forgeron adapte chaque outil à la forme de l’objet à récupérer. Aucune marque d’édition n’est visible.", "Gallery 圖庫 ↗": "Galerie ↗",
     "Source catalogue": "Catalogue des sources",
     "Photographs": "Photographies",
     "People 人物": "Personnes",
@@ -11,7 +12,7 @@ const editionFR = {
     "Top ↑": "Haut ↑",
     "Ziliujing in Local Words | Wu Dingli": "Ziliujing dans les mots de ses habitants | Wu Dingli",
     "About Wu Dingli": "Qui était Wu Dingli ?",
-    "Illustrated PDF · 21 pages ↓": "PDF illustré en anglais · 21 pages ↓",
+    "Illustrated PDF · 23 pages ↓": "PDF illustré en anglais · 23 pages ↓",
     "Ziliujing in Local Words": "Ziliujing dans les mots de ses habitants",
     "An account of the salt wells, the people who work them and the terms they use": "Les puits de sel, les métiers de la saline et leur vocabulaire",
     "Fushun County Gazetteer · Volume 30 · AI translation": "Annales du district de Fushun · Volume 30 · Traduction automatique de la version anglaise, à vérifier sur le texte chinois",
@@ -178,6 +179,7 @@ const editionFR = {
     ]
   },
   "attributes": {
+    ".woodcut img": {"alt": ["Du puits aux poêles à sel", "Trépans et outils de repêchage"]},
     "nav.top": {
       "aria-label": "Archives"
     },
