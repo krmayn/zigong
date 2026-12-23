@@ -1,7 +1,10 @@
 // The query string makes a reading view shareable. Remember it across the archive.
 function initialReading(fallback) {
   const requested = new URL(location.href).searchParams.get('view')
-  try { return requested || localStorage.getItem('zigong-reading') || fallback }
+  try {
+    if (['zh','zhfr','zhen','both','en','fr'].includes(requested)) localStorage.setItem('zigong-reading',requested)
+    return requested || localStorage.getItem('zigong-reading') || fallback
+  }
   catch { return requested || fallback }
 }
 function switchReading(mode, display) {

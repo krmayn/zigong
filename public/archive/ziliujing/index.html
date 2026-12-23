@@ -2895,6 +2895,7 @@ language.onchange=()=>{
  const id=scrollY<80?'top':jump.value
  switchReading(language.value,display)
  document.getElementById(id).scrollIntoView()
+ if(location.hash==='#'+id)history.replaceState(null,'',location.pathname+location.search)
  go(id)
 }
 display(initialReading('en'))
