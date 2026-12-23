@@ -20,14 +20,16 @@ function archiveNavigation(sites) {
   }
   const groups = ['sources','reading','photographs','maps','reference']
   const pages = ['reader','letters','wu-dingli','ziliujing','gallery','sichuan','zhangjia','map','zhangjiatuo','people','names']
-  const members = [[17,18,19],[6,7,8,9],[10,11,12,22],[13,14],[15,16]]
+  const members = [[17,18,19],[6,7,8,9],[23,10,11,12,22],[13,14],[15,16]]
   const paths = ['#catalogue','#gaz1','#q0_10']
   const render = () => {
     const site = sites[locale], text = words[locale].split('|')
     text[22] = {zh:'桐梓坳福音堂',en:'Tongzi’ao Gospel Church',fr:'Temple de Tongzi’ao',es:'Iglesia de Tongzi’ao',ja:'桐梓坳福音堂',ko:'퉁쯔아오 교회'}[locale]
+    text[23] = {zh:'历史建筑',en:'Historic buildings',fr:'Bâtiments historiques',es:'Edificios históricos',ja:'歴史的建造物',ko:'역사적 건축물'}[locale]
     const archive = '/archive/?site='+locale
     const view = {zh:'zh',fr:'fr',en:'zhen'}[locale]
     const destination = id => {
+      if (id===23) return '/archive/buildings/?site='+locale
       if (id===22) return '/archive/tongziao/?site='+locale
       if (id>=17) return (page ? archive : '')+paths[id-17]
       const slug = pages[id-6]
@@ -36,7 +38,7 @@ function archiveNavigation(sites) {
       return '/archive/'+route+'/?site='+locale+mode+(slug==='names'?'#names':'')
     }
     const item = page==='reader' && location.hash==='#names' ? 'names' : page
-    const current = item==='tongziao'?22:pages.indexOf(item)+6
+    const current = item==='buildings'?23:item==='tongziao'?22:pages.indexOf(item)+6
     const group = members.findIndex(ids=>ids.includes(current))
     const listing = members.map((ids,i)=>'<div id="archive-'+groups[i]+'"><strong>'+text[i]+'</strong>'+ids.map(id=>'<a href="'+destination(id)+'"'+(page && current===id?' aria-current="page"':'')+'>'+text[id]+'</a>').join('')+'</div>').join('')
     host.lang = locale
