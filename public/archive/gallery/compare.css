@@ -1,0 +1,27 @@
+.modes{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.modes button{cursor:pointer;min-height:44px}
+.modes button[aria-pressed=true]{background:#164f43;color:white;border-color:#164f43}
+#editions{border-block:1px solid #bfbfb0;padding:16px 0;margin-top:20px}
+#editions p,#warning{font:15px/1.5 system-ui;margin:10px 0 0}
+#editions small{margin-right:12px}
+figure button{position:relative}
+figure[data-ai] button::after{content:'AI reconstruction';position:absolute;bottom:0;left:0;background:#87351f;color:white;font:600 13px/1.5 system-ui;padding:4px 9px}
+#switch[hidden],#warning[hidden],#compare[hidden]{display:none}
+#switch button{margin:0}
+#warning{color:#87351f;margin:0 0 10px}
+#compare{margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+#compare span{font:600 14px/2 system-ui;text-align:center}
+#compare img{max-height:55vh}
+dialog{overflow-wrap:anywhere;box-sizing:border-box}
+dialog>img{max-height:58vh}
+dialog button{cursor:pointer}
+@media(max-width:650px){
+ #compare{grid-template-columns:1fr}
+ #compare img{max-height:29vh}
+ dialog{padding:10px}
+ dialog button{padding:8px}
+ #switch{gap:3px}
+ #switch button{font-size:13px;padding:6px}
+}
+dialog #single[hidden]{display:none}
+#uncertain{font:15px/1.5 system-ui;color:#87351f}
