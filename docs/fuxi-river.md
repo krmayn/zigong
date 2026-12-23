@@ -13,14 +13,18 @@ The six localized /river/ pages share River.astro, the labels in src/i18n/river.
 
 ## Landings and saltworks
 
-The visitor boat slows at the salt landing before going ashore. Open /en/river/#landing for the water view or #wharf for the quay. The other close views are #saltworks, #brine and #scales. The same fragments work in all six languages.
+The visitor boat slows at the salt landing before going ashore. Open /en/river/#landing for the water view or #wharf for the quay. The other close views are #saltworks, #brine, #winch and #scales. Use #bridge and #temple to start at Shanhou or Shawan. The same fragments work in all six languages.
 
 The two landings share a 36-second cycle. Four porters have staggered round trips. Each tips two baskets, walks back empty and collects salt for the next boat. A boat stays for 21 seconds at each landing and carries its first load downstream. Boats enter and leave beyond the visible bends. Some covered boats remain moored along the banks. The schedule, loading apparatus and division of cargo are illustrative.
 
 Run `node --test tests/river.test.js` to check gait continuity, cargo transfer, berth occupancy and hull clearance.
 
+The two historical Shawan views (zg11 and zg12) inform the lower roof, plants in the masonry and covered craft with long poles. Painted motifs, lighting, the path across the bridge, and the shopfronts along the bank are interpretations. The well bay is a cut-down demonstration of a winch. The rise and fall of the tube shows one short length of travel. It does not reproduce a full well or lifting cycle.
+
 ## Rendering
 
 The [Astra examples](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/main/cases/3d.md) informed the choice of an in-browser world. The water uses the Three.js Water add-on with procedurally generated normals, following the [Three.js ocean example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_shaders_ocean.html). Static architecture is batched by reach. Moving limbs share instanced geometry. The camera, reflections, gestures and steam run on one scene clock. Opening the notes pauses it.
+
+The fine timberwork, costumes and planking are in src/river/craft.js. The foliage, shoreline plants and birds are in src/river/riverside.js. Moving workshop components share the actor batch. When changing the workshop, check the tube and drum at both ends of their travel as well as the scale. The 30-second homepage film is a silent GPU capture of the landing, the bend, the pans and the winch.
 
 Run npm ci and npm run build, then npm run preview. Check all five stop buttons, the range slider, drag rotation, the sound toggle, the archive notes and the walk back to the boat. With reduced motion the boat waits for a play command. The original film is linked as a fallback when WebGL 2 is unavailable.

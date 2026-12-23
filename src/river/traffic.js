@@ -163,7 +163,6 @@ export function traffic({
   box,
   beam,
   ball,
-  pipe,
   rock,
   ticks,
   wood,
@@ -171,7 +170,9 @@ export function traffic({
   black,
   scene,
   mist,
+  water,
 }) {
+  const wakes = riverWakes(water);
   const position = freightRoute();
   for (let n = 0; n < 10; n++) {
     let g = group(actors);
@@ -220,6 +221,7 @@ export function traffic({
     }
     ticks.push((t) => {
       const { x, z, yaw, speed, load } = position(t, n);
+      wakes[n].set(x, z, speed * cos(yaw), -speed * sin(yaw));
       g.position.set(x, 0.014 * sin(t * 1.9 + n) - load * 0.054, z);
       g.rotation.set(
         0.013 * sin(t * 1.23 + n),
@@ -312,4 +314,66 @@ export function traffic({
       }
     }
   }
+}
+
+// The footpaths join on the level approaches beyond the last arches.
+// Walk distance stays continuous when a porter rounds either end.
+export function crossing(t, index) {
+  const radius = 1.18,
+    run = 45.7,
+    half = run + PI * radius;
+  const travel =
+    t * 1.05 +
+    [0.02, 0.108, 0.212, 0.369, 0.524, 0.769, 0.832][index] * 2 * half;
+  const section = mod(travel, half);
+  const side = mod(travel, 2 * half) < half ? 1 : -1;
+  const a = Math.max(0, section - run) / radius;
+  return {
+    x: -side * radius * cos(a),
+    z: side * (Math.min(section, run) - run / 2 + radius * sin(a)),
+    yaw: a - (side * PI) / 2,
+    speed: 1,
+    stand: 0,
+    tip: 0,
+    loaded: index % 3 === 1 ? 0 : 1,
+    stride: travel / 1.12,
+  };
+}
+
+// A shallow V spreads out from each moving hull. Its slopes perturb both
+// the reflected shore and the sun's highlight, and dissipate at the mooring.
+export function riverWakes(water) {
+  const boats = Array.from({ length: 10 }, () => new T.Vector4());
+  water.material.uniforms.wakeBoats = { value: boats };
+  water.material.fragmentShader =
+    "uniform vec4 wakeBoats[10];\n" +
+    water.material.fragmentShader
+      .replace(
+        "vec3 worldToEye =",
+        `
+    float wakeFoam=0.;
+    for(int i=0;i<10;i++){
+      vec4 vessel=wakeBoats[i];
+      vec2 delta=worldPosition.xz-vessel.xy;
+      if(dot(delta,delta)>165.) continue;
+      float speed=length(vessel.zw);
+      if(speed<.02)continue;
+      vec2 tangent=vessel.zw/speed, lateral=vec2(-tangent.y,tangent.x);
+      float behind=2.86-dot(delta,tangent);
+      float crossFlow=dot(delta,lateral);
+      float radius=abs(crossFlow);
+      float crest=radius-.55-.24*behind;
+      float amount=smoothstep(0.,1.8,behind)*(1.-smoothstep(3.,14.,behind))*speed;
+      float slope=sin(crest*12.-.43*sin(1.46*behind+time*7.))*exp(-abs(crest)*1.84);
+      surfaceNormal.xz+=lateral*(sign(crossFlow)*slope*amount*.19);
+      wakeFoam+=exp(-abs(crest)*6.)*amount*(.11+.6*abs(noise.x));
+    }
+    surfaceNormal=normalize(surfaceNormal);
+    vec3 worldToEye =`,
+      )
+      .replace(
+        "vec3 outgoingLight = albedo;",
+        "vec3 outgoingLight = albedo + vec3(.72,.76,.68)*wakeFoam;",
+      );
+  return boats;
 }

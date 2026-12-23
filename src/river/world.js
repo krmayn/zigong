@@ -1,4 +1,6 @@
-import { traffic, porter } from "./traffic.js";
+import { craft } from "./craft.js";
+import { riverside } from "./riverside.js";
+import { traffic, porter, crossing } from "./traffic.js";
 import { boilingHouse } from "./boiling.js";
 import * as T from "three";
 import { Water } from "three/addons/objects/Water.js";
@@ -171,6 +173,16 @@ export function river(canvas) {
  diffuseColor.rgb*=mix(vec3(1.),(1.25*wear+.055)*occlusion*(vec3(.72,.69,.66)+vec3(1.85,1.49,.92)*beam),room);
  if(edge<.075)diffuseColor.rgb*=.57+boards*.75;
  }
+ // Damp joints and dark runoff beneath the coping on the river wall.
+ if(point.x>88.&&point.x<126.&&point.z< -9.&&point.y<6.34){
+   float v=point.x*.902-point.z*.43;
+   float lintel=smoothstep(.59,.85,texture2D(chalk,vec2(v*.009,point.y*.0017)).r+.26*wear);
+   float algae=texture2D(chalk,vec2(v,point.y)*.004).r*.62+wear*.59;
+   float drip=smoothstep(2.3,6.5,point.y+wear)*lintel;
+   float damp=smoothstep(.72,1.,algae)*(1.-smoothstep(.7,3.1,point.y));
+   diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.51,.47),drip*.81+damp*.84);
+   diffuseColor.rgb*=.7+.46*wear+.25*texture2D(chalk,uv*.15).r;
+ }
  diffuseColor.rgb*=.52+.48*smoothstep(.05,1.35,point.y);`,
       );
   };
@@ -208,11 +220,24 @@ export function river(canvas) {
     return g;
   }
   // Batch the static houses by river reach. Moving bodies share the same draw calls.
-  const animated = [];
-  function batch(moving) {
+  const animated = [],
+    reaches = [];
+  function batch(moving, onBridge = false) {
     scene.updateMatrixWorld(true);
-    const sets = new Map();
+    const sets = new Map(),
+      deferred = [];
     for (const m of loose) {
+      // The workshop is assembled before the static batch. Preserve its
+      // moving parts for the per-frame instance matrices, including the scale.
+      if (!moving) {
+        let root = m;
+        while (root.parent && root !== stage && root !== actors)
+          root = root.parent;
+        if (root === actors) {
+          deferred.push(m);
+          continue;
+        }
+      }
       const key =
         m.geo.id +
         ":" +
@@ -233,13 +258,19 @@ export function river(canvas) {
       g.castShadow = true;
       g.receiveShadow = true;
       scene.add(g);
+      if (!moving) {
+        g.computeBoundingSphere();
+        reaches.push(g);
+      }
       if (moving) {
         g.frustumCulled = false;
         g.instanceMatrix.setUsage(T.DynamicDrawUsage);
-        animated.push([g, a]);
+        g.instanceColor.setUsage(T.DynamicDrawUsage);
+        animated.push([g, a, onBridge]);
       }
     }
     loose.length = 0;
+    loose.push(...deferred);
     if (!moving) stage.removeFromParent();
   }
   const wood = 0x573121,
@@ -259,8 +290,12 @@ export function river(canvas) {
       box(o, 0, k * 0.21, 0, 0.36, 0.024, 0.36, gold);
     }
     beam(o, [0, -0.27, 0], [0, -0.54, 0], 0.032, red);
+    for (let j = -2; j <= 2; j++) {
+      const w = 0.25 * sqrt(1 - (j * 0.355) ** 2);
+      part(o, pipe, 0x873a1c, 0, j * 0.104, 0, w, 0.013, w);
+    }
     const b = new T.Mesh(round, lit);
-    b.scale.set(0.25, 0.29, 0.25);
+    b.scale.set(0.248, 0.291, 0.248);
     o.add(b);
     scene.attach(b);
   }
@@ -455,6 +490,50 @@ export function river(canvas) {
     let g = group(stage, x, y, z);
     g.rotation.y = (side > 0 ? PI : 0) + turn;
     let h = high ? 5.6 : 3.15;
+    const cap = abs(sin(x * 3 + z));
+    if (cap > 0.63) {
+      const cloth = cap > 0.89 ? 0x984f32 : 0xae905f;
+      const awning = group(g, 0, 2.75, d * 0.5 + 0.26);
+      awning.rotation.x = 0.32;
+      box(awning, 0, 0, 0.89, w - 0.25, 0.047, 1.78, cloth);
+      for (let j = 0; j < 7; j++)
+        beam(
+          awning,
+          [(j / 6 - 0.5) * (w - 0.3), -0.03, 0],
+          [(j / 6 - 0.5) * (w - 0.3), -0.03, 1.83],
+          0.036,
+          wood,
+        );
+      for (let i = 0; i < 14; i++)
+        box(
+          awning,
+          (w - 0.25) * (i / 14 - 0.465),
+          -0.12,
+          1.76,
+          (w - 0.25) / 14,
+          0.23,
+          0.04,
+          i % 2 === 0 ? cloth : color(cloth, 0.91),
+        ).rotation.x = -0.32;
+    }
+    if (cap > 0.46 && high) {
+      for (let k of [-1, 1]) {
+        box(g, k * w * 0.499, 3.56, 0, 0.058, 1.36, 2.41, wood);
+        for (let j = -4; j <= 4; j++)
+          box(
+            g,
+            k * (w * 0.5 + 0.038),
+            3.6,
+            j * 0.24,
+            0.08,
+            1.15,
+            0.186,
+            0x49362a,
+          );
+        box(g, k * (w * 0.5 + 0.22), 4.44, 0, 0.73, 0.14, 2.87, gray);
+        box(g, k * (w * 0.5 + 0.079), 3.54, 0, 0.12, 0.076, 2.43, reed);
+      }
+    }
     box(g, 0, h * 0.5, 0, w, h, d, color(0xc59970, r(0.68, 1.23)));
     for (let j = 0; j < (high ? 2 : 1); j++) {
       let a = j * 2.55 + 0.15;
@@ -483,6 +562,35 @@ export function river(canvas) {
     if (r() < 0.44) lantern(g, -w * 0.33, 2.27, d / 2 + 1);
     roof(g, 0, h + 0.1, 0, w + 1, d + 1.9, r(1.05, 1.87));
   }
+  const stone = 0xa78e73;
+  const trim = craft({
+    part,
+    beam,
+    box,
+    ball,
+    geom,
+    pipe,
+    wood,
+    black,
+    red,
+    reed,
+    gray,
+    stone,
+    color,
+  });
+  const plants = riverside({
+    scene,
+    stage,
+    actors,
+    group,
+    part,
+    beam,
+    ball,
+    black,
+    ticks,
+    geom,
+    color,
+  });
   function tree(x, y, z, h) {
     let a = [x, y, z],
       b = [x + 0.18 * h, y + 0.6 * h, z - 0.11 * h];
@@ -495,8 +603,8 @@ export function river(canvas) {
           z + h * 0.32 * sin(k),
         ];
       beam(stage, b, end, 0.022 * h, wood);
-      for (let j = 0; j < 9; j++)
-        part(
+      for (let j = 0; j < 9; j++) {
+        const o = part(
           stage,
           rock,
           color(j % 2 ? 0x607438 : 0x274536, r(0.63, 1.35)),
@@ -506,7 +614,12 @@ export function river(canvas) {
           h * r(0.1, 0.24),
           h * r(0.071, 0.17),
           h * r(0.09, 0.24),
-        ).rotation.y = k;
+        );
+        o.rotation.y = k;
+        plants.crown(o);
+        if (j % 3 === 1)
+          beam(stage, end, o.position.toArray(), h * 0.008, wood);
+      }
     }
   }
   function derrick(x, y, z, h) {
@@ -558,6 +671,8 @@ export function river(canvas) {
       const { x, z } = line[i];
       if ((side < 0 && x > 91 && x < 125) || (side > 0 && x > -56 && x < -28))
         continue;
+      if (i % 3 === 0 && abs(x + 68) > 14 && !(side < 0 && x > 154 && x < 194))
+        plants.bankPlants(x, z);
       for (let j = 0; j < 3; j++)
         part(
           stage,
@@ -588,7 +703,7 @@ export function river(canvas) {
         if (h.z > -99 && h.z < 65 && h.x > -139 && h.x < 227) continue;
         part(
           stage,
-          rock,
+          plants.hill,
           color(0x374e39, r(0.65, 1.12)),
           h.x,
           -8,
@@ -632,7 +747,7 @@ export function river(canvas) {
       for (let k = 0; k < 2; k++)
         part(
           stage,
-          rock,
+          plants.hill,
           color(0x385441, r(0.64, 1.05)),
           i,
           -8,
@@ -651,6 +766,7 @@ export function river(canvas) {
     const z = 6.35 * i,
       H = 5.88 - 0.31 * abs(i),
       R = 2.82;
+    trim.span(bridge, z, H);
     box(bridge, 0, 2.4, z - 3.17, 5.65, 7, 0.76, 0x897057);
     for (let j = 0; j < 19; j++) {
       const a = (PI * j) / 19,
@@ -710,7 +826,7 @@ export function river(canvas) {
   }
   const temple = group(stage, 108, 0, -20.65);
   temple.rotation.y = 0.445;
-  const stone = 0xa78e73;
+
   function wall(p, x, y, z, w, h, d) {
     box(p, x, y + h / 2, z, w, h, d, 0x6b594a);
     for (let j = 0; j < h / 0.46; j++)
@@ -733,7 +849,18 @@ export function river(canvas) {
     let corner = group(temple, side * 14.96, 0, -4.6);
     corner.rotation.y = (side * PI) / 2;
     wall(corner, 0, -0.72, 0, 16, 7.06, 0.21);
+    for (let i = 0; i < 3; i++)
+      plants.ivy(corner, i * 3 - 5, 5.9, 0.24, 1.3 + 0.49 * i);
   }
+  for (const [x, y, h] of [
+    [-12, 5.63, 2.29],
+    [-10.8, 5.96, 1.04],
+    [4.51, 3.51, 1.76],
+    [12.6, 5.81, 3.67],
+    [13.52, 5.79, 1.72],
+    [-5.65, 1.38, 0.78],
+  ])
+    plants.ivy(temple, x, y, 3.58, h);
   box(temple, 0, 6.47, -4.58, 30.6, 0.42, 16.8, 0xb39e80);
   for (let j = -15; j <= 15; j++) {
     box(temple, j, 7, 3.61, 0.17, 0.85, 0.17, stone);
@@ -785,6 +912,7 @@ export function river(canvas) {
     }
     for (let j of [0.15, 1.16, h - 0.17])
       box(g, 0, j, d * 0.5, w + 0.22, 0.14, 0.16, j === 1.16 ? gold : red);
+    if (h > 3) trim.gallery(g, w, d, h, typ);
     roof(g, 0, h, 0, w + 2.5, d + 2.5, typ ? 3.12 : 1.89, true);
   }
   pavilion(0, 6.65, -2.67, 13.8, 8.3, 5.15, true);
@@ -795,7 +923,8 @@ export function river(canvas) {
       lantern(temple, k * 13.68, 7.6 + i * 0.94, 2, 0.84);
     beam(temple, [k * 13.68, 6.7, 1.85], [k * 13.68, 13.3, 1.85], 0.072, wood);
   }
-  sign(temple, "王 爷 庙", 0, 10.12, 1.78, 4.62, 1.4);
+  trim.templeTrim(temple);
+  sign(temple, "王 爺 廟", 0, 10.04, 1.94, 4.32, 1.21);
   // Loading stairs and piers
   function quay(x, z, w) {
     const g = group(stage, x, 0, z);
@@ -915,8 +1044,6 @@ export function river(canvas) {
     reed,
     black,
     color,
-    sign,
-    lantern,
     water,
     normals,
     mist,
@@ -927,13 +1054,14 @@ export function river(canvas) {
   });
   const { pans } = workshop;
   // Wood-hulled brine boats with barrel-vaulted bamboo covers
-  function hull(p, canopy = true) {
+  function hull(p, canopy = true, visitor = false) {
+    trim.boat(p, canopy, visitor);
     for (let i = -8; i <= 8; i++) {
       let u = i / 8,
         y = 0.3 * pow(u, 4),
         w = 1.73 * (1 - 0.71 * u * u);
-      box(p, i * 0.42, y + 0.22, 0, 0.44, 0.55, w, wood);
-      box(p, i * 0.42, y + 0.52, 0, 0.39, 0.082, w, reed);
+      box(p, i * 0.42, y + 0.22, 0, 0.44, 0.55, w * 0.88, wood);
+      box(p, i * 0.42, y + 0.52, 0, 0.409, 0.082, w * 0.98, reed);
       for (let k of [-1, 1])
         box(p, i * 0.42, y + 0.54, (k * w) / 2, 0.44, 0.19, 0.082, black);
       if (canopy && i >= -4 && i <= 3)
@@ -988,6 +1116,7 @@ export function river(canvas) {
     g.rotation.y = a;
     hull(g);
   }
+  plants.finish();
   batch(false);
 
   // Joint targets are computed in each worker's local frame. Both hands track the tool.
@@ -1050,6 +1179,7 @@ export function river(canvas) {
         ).rotation.z = i * 0.21;
       ball(head, -0.108, 0.053, 0.067, 0.064, 0.047, 0.039, 0xd9bf94);
     }
+    trim.costume(spine, head, index, index % 3 !== 1);
     function limb(a, b, ra, rb, c, d) {
       const top = taper(g, 0, 0, 0, ra * 0.91, ra, a, c);
       const lower = taper(g, 0, 0, 0, rb * 0.56, rb, b, d);
@@ -1108,6 +1238,18 @@ export function river(canvas) {
             beam(load, [0, 0, 0], [j * 0.18, -0.653, a * 0.15], 0.0078, wood);
         const basket = group(load, 0, -0.628, 0);
         load.userData.basket = basket;
+        if (station !== 2)
+          for (let u = 0; u < 24; u++) {
+            const a = (u * tau) / 24;
+            beam(
+              basket,
+              [0.264 * cos(a), 0, 0.264 * sin(a)],
+              [0.194 * cos(a + 0.084), -0.316, 0.194 * sin(a + 0.084)],
+              0.006,
+              u % 4 === 0 ? 0xdaa361 : 0xbd8444,
+              true,
+            );
+          }
         part(basket, wicker, 0x9c6131, 0, -0.1625, 0);
         part(basket, pipe, wood, 0, -0.31, 0, 0.194, 0.021, 0.194);
         for (let i = 0; i < 7; i++) {
@@ -1127,11 +1269,18 @@ export function river(canvas) {
         load.userData.salt = ball(basket, 0, 0, 0, 0.24, 0.09, 0.235, 0xeee2c4);
       }
     }
+    const blade =
+      type === "stir" ? box(g, 0, 0, 0, 0.187, 0.22, 0.036, 0x976238) : null;
     const tool =
       type === "carry" ? null : beam(g, [0, 0, 0], [1, 1, 1], 0.024, reed);
     ticks.push((t) => {
+      if (station === 2 && distance >= 95) return;
       const walk = type === "carry",
-        state = walk ? porter(t, index, station) : null,
+        state = walk
+          ? station === 2
+            ? crossing(t, index)
+            : porter(t, index, station)
+          : null,
         step = walk ? state.stride : t * 0.82 + index * 0.31,
         th = tau * step;
       if (walk) {
@@ -1152,7 +1301,11 @@ export function river(canvas) {
         walk ? 0.023 * sin(th) : 0,
       );
       spine.rotation.set(walk ? 0.03 * sin(th) : 0, 0.067 * cos(th), -bend);
-      head.rotation.z = bend * 0.48 + 0.047 * cos(2 * th);
+      head.rotation.z =
+        bend * 0.48 + 0.037 * cos(2 * th) - (walk ? 0.19 * state.stand : 0);
+      head.rotation.y =
+        0.125 * sin(0.79 * t + index * 2.61) -
+        (walk ? 0.61 * state.stand : type === "stir" ? 0.25 : 0);
       const point = (o, p) =>
         V(...p)
           .applyQuaternion(o.quaternion)
@@ -1194,6 +1347,8 @@ export function river(canvas) {
             .applyQuaternion(g.quaternion)
             .add(g.position);
           workshop.contact(index, p.x, p.z);
+          blade.position.lerpVectors(A, B, 0.83);
+          blade.rotation.set(-0.09, 0.26 * sin(t * 1.86 + index), 0.47);
         }
         tool.position.lerpVectors(A, B, 0.5);
         tool.scale.y = A.distanceTo(B);
@@ -1231,9 +1386,9 @@ export function river(canvas) {
   for (let dock = 0; dock < 2; dock++)
     for (let i = 0; i < 4; i++) worker(0, 1.536, 0, 0, "carry", i, dock);
   worker(167.39, 1.57, -22.72, 0.797, "stir", 0);
-  worker(177.65, 1.57, -27.45, 0, "stir", 1);
+  worker(177.96, 1.57, -28.87, -0.748, "stir", 1);
   const bow = group(actors);
-  hull(bow, false);
+  hull(bow, false, true);
   traffic({
     actors,
     group,
@@ -1243,7 +1398,6 @@ export function river(canvas) {
     box,
     beam,
     ball,
-    pipe,
     rock,
     ticks,
     wood,
@@ -1251,8 +1405,15 @@ export function river(canvas) {
     black,
     scene,
     mist,
+    water,
   });
   batch(true);
+  const bridgePath = group(actors);
+  bridgePath.position.copy(bridge.position);
+  bridgePath.rotation.copy(bridge.rotation);
+  for (let i = 0; i < 7; i++)
+    bridgePath.add(worker(0, 6.32, 0, 0, "carry", i, 2));
+  batch(true, true);
 
   const stations = [0, wharfAt, templeAt, 171, 186];
   const keys = new Set(),
@@ -1302,11 +1463,20 @@ export function river(canvas) {
   const views = {
     saltworks: [174, -22.6],
     brine: [171.1, -23.2, 168.4, -23.85, -0.22],
+    winch: [176.24, -21.89, 176.55, -27.87, 0.034],
     scales: [175.46, -20.95, 179.22, -22.8, -0.15],
     wharf: [186.37, -13.33, 183.4, -11.86, -0.323],
   };
   const viewButtons = document.querySelectorAll("[data-view]");
   function visit(id) {
+    if (id === "temple") {
+      seek(templeAt);
+      return;
+    }
+    if (id === "bridge") {
+      seek(0);
+      return;
+    }
     if (id === "landing") {
       seek(171);
       return;
@@ -1469,7 +1639,7 @@ export function river(canvas) {
       for (const [cx, cz, rad] of workshop.obstacles)
         avoid(174 + cx, -24.1 + cz, rad);
       avoid(167.39, -22.72, 0.52);
-      avoid(177.65, -27.45, 0.52);
+      avoid(177.96, -28.87, 0.52);
       origin.set(nx, 3.12, nz);
       camera.position.copy(origin);
     }
@@ -1490,15 +1660,52 @@ export function river(canvas) {
     sun.target.position.set(sunX, 1, sunZ);
     sun.position.copy(sun.target.position).addScaledVector(direction, 73);
     water.material.uniforms.time.value = time * 0.57;
-    water.visible = !free || sin(yaw) > -0.84 || origin.z > -18;
+    // Looking into the room, the raised quay and sill occlude the river.
+    const indoors =
+      free && origin.z < -20 && sin(yaw) < -0.28 && camera.aspect < 2.25;
+    water.visible = !indoors && (!free || sin(yaw) > -0.84 || origin.z > -18);
     workshop.details.visible = distance > 142;
     workshop.brine.visible =
       distance > 171 && !(free && sin(yaw) > 0.3 && origin.z > -19);
     for (const fn of ticks) fn(time);
     actors.updateMatrixWorld(true);
-    for (const [g, a] of animated) {
-      for (let j = 0; j < a.length; j++) g.setMatrixAt(j, a[j].matrixWorld);
+    for (const [g, a, onBridge] of animated) {
+      if (onBridge) {
+        g.visible = distance < 95;
+        if (!g.visible) continue;
+      }
+      // Compact the visible instance prefix. Re-upload colors only if
+      // its membership changes, to keep each fitting matched to its tint.
+      let count = 0,
+        changed = false;
+      for (let j = 0; j < a.length; j++) {
+        const o = a[j],
+          e = o.matrixWorld.elements;
+        const dx = e[12] - camera.position.x,
+          dz = e[14] - camera.position.z;
+        if (
+          dx * dx + dz * dz > (indoors ? 41 * 41 : 138 * 138) ||
+          o.scale.x < 0.0002
+        ) {
+          o.active = false;
+          continue;
+        }
+        if (o.slot !== count || !o.active) changed = true;
+        o.slot = count;
+        o.active = true;
+        g.setMatrixAt(count, o.matrixWorld);
+        if (changed) g.setColorAt(count, o.tint);
+        count++;
+      }
+      if (changed) g.instanceColor.needsUpdate = true;
+      g.count = count;
       g.instanceMatrix.needsUpdate = true;
+    }
+    for (const g of reaches) {
+      const sphere = g.boundingSphere;
+      g.visible =
+        camera.position.distanceTo(sphere.center) - sphere.radius <
+        (indoors ? 80 : 180);
     }
     renderer.render(scene, camera);
     updateInterface();

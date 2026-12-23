@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { docks, freightRoute, porter } from "../src/river/traffic.js";
+import { docks, freightRoute, porter, crossing } from "../src/river/traffic.js";
 
 const boat = freightRoute();
 
@@ -69,6 +69,22 @@ test("Bow and stern clear both quays and the landing steps", () => {
         if (X > 157 && X < 191)
           assert(Z > (Math.abs(X - 174) < 3 ? -8.18 : -12.35));
       }
+    }
+  }
+});
+
+test("Bridge porters stay on the deck through both turns without resetting", () => {
+  for (let i = 0; i < 7; i++) {
+    let previous = crossing(0, i);
+    for (let f = 1; f <= 3600; f++) {
+      const now = crossing(f / 30, i);
+      assert(Math.abs(now.x) <= 1.19 && Math.abs(now.z) < 24.1);
+      assert(
+        Math.abs(Math.hypot(now.x - previous.x, now.z - previous.z) - 0.035) <
+          0.00001,
+      );
+      assert(now.stride > previous.stride);
+      previous = now;
     }
   }
 });

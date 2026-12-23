@@ -20,8 +20,6 @@ export function boilingHouse({
   reed,
   black,
   color,
-  sign,
-  lantern,
   water,
   normals,
   mist,
@@ -42,8 +40,7 @@ export function boilingHouse({
       ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const twine = 0xb68c53,
     iron = 0x37312a,
-    rattan = 0xb37d43,
-    dust = 0xd3ba94;
+    rattan = 0xb37d43;
   const clock = { value: 0 },
     details = new T.Group();
   scene.add(details);
@@ -308,6 +305,12 @@ export function boilingHouse({
         "vec3 outgoingLight = albedo;",
         `vec3 outgoingLight=albedo*1.16+vec3(.044,.051,.042);
   float foam=texture2D(normalSampler,worldPosition.xz*.431+time*.061).r;
+  vec2 wp=worldPosition.xz-vec2(174.,-24.1);
+  float edge=min(min(distance(wp,vec2(-5.3,.1)),distance(wp,vec2(-5.3,-3.55))),
+                 min(distance(wp,vec2(-1.86,-3.55)),distance(wp,vec2(5.3,-3.55))));
+  float froth=texture2D(normalSampler,worldPosition.zx*.73-time*.013).g;
+  float crust=smoothstep(.88,1.18,edge+.47*(foam-.5)+.34*(froth-.5));
+  outgoingLight=mix(outgoingLight,vec3(.78,.701,.526)*(.38+froth),.85*crust);
   outgoingLight+=vec3(.52,.47,.42)*smoothstep(.57,.69,foam)*exp(-L*4.);`,
       );
   for (let [a, b] of [
@@ -495,7 +498,7 @@ export function boilingHouse({
     const y = 2.72 - (x + 10) * 0.0135;
     bamboo([x, y, -0.92], [x, y - 0.19, z], 0.048);
     bamboo([x, y - 0.19, z], [x, 1.52, z], 0.038);
-    const drip = pole(shed, x, 1.267, z, 0.51, 0.008, 0xd8e8df);
+    pole(shed, x, 1.267, z, 0.51, 0.008, 0xd8e8df);
     for (let i = 0; i < 3; i++)
       hoop(shed, x, y - 0.195 - i * 0.03, z, 0.047, 0.009, wood);
   }
@@ -575,47 +578,223 @@ export function boilingHouse({
   basket(-7.86, 0, 1.49, 1.14);
   basket(-3.43, 0, -1.52, 0.9, true);
   basket(-2.34, 0, -1.5, 0.67);
-  basket(3.41, 0, -2.72, 1.12, true);
+  basket(2.86, 0, 1.38, 1.12, true);
   for (let i = 0; i < 5; i++) {
     const x = -7.35 + i * 0.23;
     beam(shed, [x, 0.12, -5.27], [x + 0.54, 2.51, -5.85], 0.027, reed);
     box(shed, x, 0.13, -5.26, 0.22, 0.21, 0.051, board).rotation.z = -0.21;
   }
-  // A timber winding drum and coiled line in the well bay.
-  const winch = group(shed, 1.39, 0, -4.1);
+  // The rope peels off the near tangent of the vertical drum, runs under
+  // a guide and over a sheave to the brine tube. Every turn follows the same
+  // length of rope, including at the reversals.
+  const winch = group(actors, ox + 1.39, oy, oz - 4.1);
+  const wellX = 3.34,
+    wellZ = -3.08;
   pole(winch, 0, 2, 0, 4, 0.142, black);
-  for (let i = 0; i < 9; i++) {
-    let a = (i * tau) / 9;
+  for (let i = 0; i < 12; i++) {
+    const a = (i * tau) / 12;
+    for (let h of [0.59, 1.74]) {
+      beam(winch, [0, h, 0], [1.18 * sin(a), h, 1.18 * cos(a)], 0.073, wood);
+      pole(winch, 1.11 * sin(a), h, 1.11 * cos(a), 0.185, 0.03, iron);
+    }
     beam(
       winch,
-      [0, 0.61, 0],
-      [1.18 * sin(a), 0.61, 1.18 * cos(a)],
-      0.069,
-      wood,
-    );
-    beam(
-      winch,
-      [0.94 * sin(a), 0.52, 0.94 * cos(a)],
-      [0.94 * sin(a), 1.79, 0.94 * cos(a)],
-      0.058,
+      [0.94 * sin(a), 0.5, 0.94 * cos(a)],
+      [0.94 * sin(a), 1.87, 0.94 * cos(a)],
+      0.056,
       wood,
     );
   }
-  for (let y of [0.63, 1.7]) hoop(winch, 0, y, 0, 1.016, 0.084, timber);
-  for (let i = 0; i < 27; i++)
+  for (let y of [0.62, 1.7]) hoop(winch, 0, y, 0, 1.014, 0.084, timber);
+  for (let i = 0; i < 27; i++) {
+    const h = 0.735 + i * 0.034;
     hoop(
       winch,
       0,
-      0.735 + i * 0.034,
+      h,
       0,
       1.009 + 0.007 * cos(i * 2),
       0.018,
       color(twine, r(0.56, 1.22)),
     );
-  beam(winch, [0, 0.51, -1.33], [0, 0.51, 1.97], 0.086, board);
-  beam(winch, [1, 1.58, 0], [1, 3.99, -0.47], 0.017, twine);
+    if (i % 4 === 0) hoop(winch, 0, h + 0.015, 0, 1.017, 0.007, 0xdfbe7c);
+  }
+  for (let j = 0; j < 5; j++) {
+    let a = (j * tau) / 5;
+    beam(
+      winch,
+      [1.033 * sin(a), 0.69, 1.033 * cos(a)],
+      [1.033 * sin(a + 0.018), 1.65, 1.033 * cos(a + 0.018)],
+      0.016,
+      0x603323,
+    );
+  }
+  beam(winch, [0, 0.46, -1.36], [0, 0.46, 1.36], 0.078, board);
+  pole(shed, 1.39, 0.189, -4.1, 0.37, 0.36, slate);
+  pole(shed, 1.39, 0.39, -4.1, 0.09, 0.22, iron);
   patch(1.39, -4.1, 3.78, 3.78);
-  obstacles.push([1.39, -4.1, 1.35], [1.39, -2.48, 0.47]);
+  obstacles.push([1.39, -4.1, 1.61], [wellX, wellZ, 0.94]);
+  const well = group(shed, wellX, 0, wellZ);
+  patch(wellX, wellZ, 2.21, 2.18);
+  for (let j = 0; j < 3; j++)
+    for (let i = 0; i < 12; i++) {
+      let a = ((i + 0.5 * (j % 2)) * tau) / 12;
+      box(
+        well,
+        0.442 * sin(a),
+        0.098 + j * 0.196,
+        0.442 * cos(a),
+        0.272,
+        0.185,
+        0.237,
+        color(0x827664, 0.78 + 0.18 * cos(a * 7 + j)),
+      ).rotation.y = a;
+    }
+  hoop(well, 0, 0.598, 0, 0.454, 0.065, 0x746955);
+  pole(well, 0, 0.534, 0, 0.025, 0.38, 0x1a1c18);
+  hoop(well, 0, 0.541, 0, 0.321, 0.023, 0x314342);
+  for (const k of [-1, 1]) {
+    const z = wellZ + k * 0.642;
+    if (k === 1) {
+      // A cross brace leaves the mouth of the well accessible from the front.
+      box(shed, 3.088, 3.565, z, 0.169, 0.87, 0.176, timber);
+      beam(shed, [3.088, 3.17, z], [3.088, 3.86, z + 0.79], 0.075, wood, true);
+    } else box(shed, 3.088, 2, z, 0.169, 4, 0.176, timber);
+    if (k === -1) box(shed, 3.088, 0.213, z, 0.287, 0.42, 0.293, slate);
+    beam(shed, [3.085, 2.76, z], [2.08, 3.85, z], 0.077, wood, true);
+    for (let j = 0; j < 4; j++)
+      box(shed, 3.088, 3.41 + j * 0.039, z, 0.193, 0.031, 0.21, twine);
+  }
+  box(shed, 3.088, 3.91, wellZ, 0.29, 0.22, 1.99, wood);
+  const line = (x1, h1, x2, h2) =>
+    beam(shed, [x1, h1, wellZ], [x2, h2, wellZ], 0.019, twine);
+  line(1.39, 1.55, 2.64, 1.55);
+  line(2.82, 1.73, 2.82, 3.34);
+  function sheave(x, y, rad, top) {
+    const wheel = group(actors, ox + x, oy + y, oz + wellZ);
+    for (let k of [-1, 1]) {
+      const rim = hoop(wheel, 0, 0, 0.041 * k, rad, 0.032, board);
+      rim.rotation.x = 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      let a = (i * PI) / 4;
+      beam(wheel, [0, 0, 0], [rad * cos(a), rad * sin(a), 0], 0.019, wood);
+      const start = top ? PI : 1.5 * PI,
+        length = top ? PI : 0.5 * PI;
+      let b = start + ((top ? -1 : 1) * i * length) / 8,
+        c = b + ((top ? -1 : 1) * length) / 8;
+      line(
+        x + rad * cos(b),
+        y + rad * sin(b),
+        x + rad * cos(c),
+        y + rad * sin(c),
+      );
+    }
+    beam(shed, [x, y, wellZ - 0.75], [x, y, wellZ + 0.75], 0.058, iron);
+    if (!top) {
+      beam(
+        shed,
+        [x, y, wellZ - 0.64],
+        [3.09, y, wellZ - 0.64],
+        0.08,
+        wood,
+        true,
+      );
+      beam(
+        shed,
+        [x, y, wellZ - 0.64],
+        [3.09, 0.39, wellZ - 0.64],
+        0.056,
+        wood,
+        true,
+      );
+    }
+    return wheel;
+  }
+  const guide = sheave(2.64, 1.73, 0.18, false),
+    pulley = sheave(3.08, 3.34, 0.26, true);
+  const tube = group(actors, ox + wellX, oy, oz + wellZ);
+  pole(tube, 0, -0.69, 0, 1.37, 0.116, 0xb58a46);
+  for (let j = 0; j < 6; j++) {
+    const h = -0.065 - 0.247 * j;
+    hoop(tube, 0, h, 0, 0.12, 0.014, j % 2 ? iron : wood);
+    if (j % 2 === 0) hoop(tube, 0, h - 0.035, 0, 0.12, 0.011, twine);
+  }
+  for (let k of [-1, 1])
+    beam(tube, [0.11 * k, -0.044, 0], [0, 0.21, 0], 0.014, twine);
+  const freeLine = pole(actors, ox + wellX, 0, oz + wellZ, 1, 0.019, twine);
+  const drops = Array.from({ length: 13 }, () =>
+    ball(actors, 0, 0, 0, 0.013, 0.031, 0.013, 0xb7caba),
+  );
+  ticks.push((t) => {
+    const travel = 1.87 * (0.5 - 0.5 * cos(0.736 * t));
+    const y = 0.746 + travel;
+    tube.position.y = oy + y;
+    freeLine.position.y = oy + (y + 0.21 + 3.34) * 0.5;
+    freeLine.scale.y = 3.34 - y - 0.21;
+    winch.rotation.y = -travel / 1.02;
+    guide.rotation.z = -travel / 0.18;
+    pulley.rotation.z = travel / 0.26;
+    drops.forEach((drop, i) => {
+      const age = (t * 2.31 + i / 13) % 1;
+      const from = y - 1.37;
+      drop.position.set(
+        ox + wellX + 0.097 * sin(i * 5),
+        oy + from - (from - 0.54) * age * age,
+        oz + wellZ + 0.082 * cos(i * 5),
+      );
+      drop.scale
+        .set(0.012, 0.019 + age * 0.017, 0.012)
+        .multiplyScalar(T.MathUtils.smoothstep(from, 0.57, 0.66) + 0.0001);
+    });
+  });
+
+  // A small suspended lamp grazes the rope and the stone lining.
+  const lamp = group(shed, 1.19, 2.43, -2.36);
+  beam(lamp, [0, 0.27, 0], [0, 1.51, 0.03], 0.013, iron);
+  for (let k = 0; k < 3; k++) {
+    let a = (k * tau) / 3;
+    beam(
+      lamp,
+      [0.168 * cos(a), -0.094, 0.168 * sin(a)],
+      [0, 0.33, 0],
+      0.007,
+      iron,
+    );
+  }
+  pole(lamp, 0, -0.114, 0, 0.046, 0.185, iron);
+  pole(lamp, 0, -0.048, 0, 0.105, 0.111, 0x8d5033);
+  hoop(lamp, 0, 0.006, 0, 0.105, 0.012, twine);
+  const fire = visible(
+    new T.SphereGeometry(1, 8, 6),
+    1.19,
+    2.502,
+    -2.36,
+    new T.MeshBasicMaterial({ color: 0xffe79a }),
+  );
+  const glow = new T.Sprite(
+    new T.SpriteMaterial({
+      map: mist,
+      transparent: true,
+      color: 0xff9034,
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+      opacity: 0.78,
+    }),
+  );
+  glow.scale.set(0.93, 0.93, 1);
+  glow.position.copy(fire.position);
+  details.add(glow);
+  const lampLight = new T.PointLight(0xffb664, 5.7, 4.8, 1.72);
+  lampLight.position.set(1.58, 2.33, -2.04);
+  details.add(lampLight);
+  ticks.push((t) => {
+    const light = 1 + 0.07 * sin(t * 8.4) + 0.041 * cos(t * 21);
+    lampLight.intensity = 5.9 * light;
+    fire.scale.set(0.034, 0.084 * light, 0.034);
+    fire.rotation.z = 0.16 * sin(t * 6);
+    glow.material.opacity = 0.73 * light;
+  });
   // A suspended steelyard pivots as the counterweight travels along its arm.
   const sackGeo = turn(
     [
