@@ -20,11 +20,11 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 .directory{display:block;overflow:hidden;height:clamp(165px,21vh,220px);background:white}
 .directory img{height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.6);transform-origin:66% 50%}
 .photos{font:15px/1.6 system-ui}
-</style></head><body>
+.plate{display:block;overflow:hidden;aspect-ratio:1.32}.plate img{width:143%;height:auto;max-width:none;margin:-19% 0 0 -22%}</style></head><body>
 <nav><a href="/">自贡 · zigong.fyi</a><a href="../">Archive</a><a href="../gallery/">Photographs</a><a href="../sichuan/">Mission book</a></nav>
 <small>今昔地图　 /　 ZIGONG · RONG COUNTY · FUSHUN</small>
 <h1>Zigong then and now</h1>
-<p>Explore eleven places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
+<p>Explore twelve places through photographs, a street plan and a saltworks directory. Select a number to compare the old view with today’s streets.</p>
 <div id="places"><a href="#church"><b>1</b> Church</a>
 <a href="#school"><b>2</b> Girls’ school</a>
 <a href="#hospital"><b>3</b> Renji Hospital</a>
@@ -35,7 +35,8 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <a href="#buddha"><b>8</b> Great Buddha Temple</a>
 <a href="#yuwang"><b>9</b> Yuwang Palace</a>
 <a href="#wangjia"><b>10</b> Wangjia Dayuan</a>
-<a href="#zhangjia"><b>11</b> Zhang Family Garden</a></div>
+<a href="#zhangjia"><b>11</b> Zhang Family Garden</a>
+<a href="#zhangjiatuo"><b>12</b> Zhangjiatuo 张家沱</a></div>
 <main><div id="map" aria-label="Present-day street map of Zigong"></div>
 <div aria-live="polite"><p id="error" hidden>Map unavailable. Use the Baidu or OpenStreetMap links below.</p>
 <article data-key="church" data-lat="29.350227" data-lon="104.759453">
@@ -138,7 +139,22 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <p>Work on Zhang Boqing’s residence began in 1923. Its grounds became Gongjing People’s Park in 1955. The mansion, known locally as the Roman Building, reopened in September 2023 after seven years of restoration.</p>
 <p><a href="../zhangjia/">Explore all 11 photographs →</a><br><a href="../zhangjia/#1916">What did the 1916 street list say?</a></p>
 <div class="location"><b>2 Qingganglin Road · 贡井区筱溪街青杠林路2号</b><br>
-<a href="https://api.map.baidu.com/uri/v1/search?query=自贡市贡井区张伯卿公馆&amp;region=自贡市&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/node/10774794037">OpenStreetMap ↗</a></div></div></article></div></main>
+<a href="https://api.map.baidu.com/uri/v1/search?query=自贡市贡井区张伯卿公馆&amp;region=自贡市&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/node/10774794037">OpenStreetMap ↗</a></div></div></article>
+<article data-key="zhangjiatuo" data-lat="29.34765" data-lon="104.75915">
+<a class="plate" href="../zhangjiatuo/1919-plate-64.jpg"><img src="../zhangjiatuo/1919-plate-64.jpg" alt="Salt boats below the bank at Zhangjiatuo"></a>
+<div class="choices">
+<button type="button" data-src="../zhangjiatuo/1919-plate-64.jpg" data-alt="Salt boats at Zhangjiatuo · 川鹽紀要, published in 1919" aria-pressed="true">1919 · Landing</button>
+<button type="button" data-src="../zhangjiatuo/river-bend-undated.jpg" data-alt="The river bend · undated photograph reproduced by 自贡方志 in 2025" aria-pressed="false">River bend</button>
+<button type="button" data-src="../ziliujing/map-11.png" data-alt="Fu Chongju’s street plan of Ziliujing · 1916" aria-pressed="false">1916 · Plan</button>
+</div>
+<div class="image-note">Salt boats at Zhangjiatuo · 川鹽紀要, published in 1919</div>
+<div class="info"><small>12 &nbsp; / &nbsp; Former salt landing · 张家沱</small>
+<h2>Zhangjiatuo</h2>
+<p>Below Futai Hill the Fuxi River turns east toward Wangye Temple. Salt boats stopped here to transfer cargo. A local account traces the name to a Zhang family compound (张家大院) among the riverside houses.</p>
+<p><a href="../zhangjiatuo/">Compare the photographs and records →</a></p>
+<div class="location"><b>Fuxi River · 自流井区富台山下</b><br>The marker shows the river bend. The compound’s location remains unknown.<br>
+<a href="https://api.map.baidu.com/uri/v1/search?query=自贡市自流井区张家沱码头&amp;region=自贡市&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/#map=17/29.34765/104.75915">OpenStreetMap ↗</a></div>
+<details><summary>Photograph and sources</summary><a href="../gallery/#view-47">1919 plate</a> · <a href="../ziliujing/#p34">1916 river route</a> · <a href="https://m.thepaper.cn/newsDetail_forward_29975438">Gazetteer office account</a></details></div></article></div></main>
 <footer>Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -153,6 +169,7 @@ for(const button of document.querySelectorAll('.choices button')){
   img.src=img.parentNode.href=button.dataset.src
   img.alt=button.dataset.alt
   if(card.querySelector('.image-note')){
+   img.parentNode.classList.toggle('plate',button.dataset.src.endsWith('1919-plate-64.jpg'))
    img.parentNode.classList.toggle('directory',button.dataset.src.endsWith('p-183.png'))
    card.querySelector('.image-note').textContent=img.alt
   }else card.querySelector('.credit').href='../gallery/#view-'+button.dataset.view
