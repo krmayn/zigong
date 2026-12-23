@@ -12,15 +12,24 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 .info{padding:18px 22px}.location,footer{border-top:1px solid #d6d2c5;padding-top:12px;margin-top:14px}summary{cursor:pointer;color:#145646}details{margin-top:12px}
 .pin{background:#164f43;color:white;border-radius:50%;border:2px solid white;box-shadow:0 1px 5px #0006;text-align:center;font:bold 16px/30px system-ui}.pin.active{background:#963820;outline:4px solid #96382040}
 @media(max-width:800px){main{display:block}#map{height:36vh;min-height:245px}#places a{padding:6px 9px}#places,nav{font-size:14px}nav{gap:12px}.info{padding:14px}article img{height:180px}}
+.choices{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.choices button{background:#fffef9;border:1px solid #bfbfb0;border-radius:4px;color:#145646;cursor:pointer;font:14px system-ui;padding:7px}
+.choices [aria-pressed=true]{background:#164f43;color:white}
+@media(max-width:600px){#places{display:grid;grid-template-columns:1fr 1fr;gap:4px}#places a{font-size:13px;padding:6px}}
 </style></head><body>
 <nav><a href="/">自贡 · zigong.fyi</a><a href="../">Archive</a><a href="../gallery/">Photographs</a><a href="../sichuan/">Mission book</a></nav>
-<small>今昔地图　 /　 THE CANADIAN MISSION</small>
+<small>今昔地图　 /　 ZIGONG · RONG COUNTY · FUSHUN</small>
 <h1>Zigong then and now</h1>
-<p>Choose a photograph published in 1920 to see the grounds today. Numbers mark modern landmarks and campuses. Historical camera positions are approximate or unknown.</p>
+<p>Explore nine places through photographs and a street plan from 1909–1920. Select a number to compare the old view with today’s streets.</p>
 <div id="places"><a href="#church"><b>1</b> Church</a>
 <a href="#school"><b>2</b> Girls’ school</a>
 <a href="#hospital"><b>3</b> Renji Hospital</a>
-<a href="#rong"><b>4</b> Rong County</a></div>
+<a href="#rong"><b>4</b> Rong hospital</a>
+<a href="#wangye"><b>5</b> Wangye Temple</a>
+<a href="#xiqin"><b>6</b> Xiqin Guild Hall</a>
+<a href="#lingnan"><b>7</b> Lingnan Guild Hall</a>
+<a href="#buddha"><b>8</b> Great Buddha Temple</a>
+<a href="#yuwang"><b>9</b> Yuwang Palace</a></div>
 <main><div id="map" aria-label="Present-day street map of Zigong"></div>
 <div aria-live="polite"><p id="error" hidden>Map unavailable. Use the Baidu or OpenStreetMap links below.</p>
 <article data-key="church" data-lat="29.350227" data-lon="104.759453">
@@ -46,29 +55,80 @@ main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;back
 <a href="../gallery/#view-66">Gallery</a> · <a href="../sichuan/#scan-397">Our West China Mission, p. 393</a> · <a href="https://www.sohu.com/a/474605731_121123711">Ward photographs and 1975 account</a> · <a href="https://www.sohu.com/a/427572751_245023">Doctors’ house and 1976 account</a></details></div></article>
 <article data-key="rong" data-lat="29.462106" data-lon="104.413088">
 <a href="../gallery/mission-203.jpg"><img src="../gallery/mission-203.jpg" alt="Rong County General Hospital, published in 1920"></a>
-<div class="info"><small>04 &nbsp; / &nbsp; Survival unknown · 荣县仁济医院</small>
+<div class="choices"><button type="button" data-src="../gallery/mission-203.jpg" data-view="60" data-alt="Rong County General Hospital" aria-pressed="true">1920 book</button><button type="button" data-src="../gallery/zg34.jpg" data-view="21" data-alt="The hospital from the city wall" aria-pressed="false">1913 · City wall</button><button type="button" data-src="../gallery/zg33.jpg" data-view="22" data-alt="The women’s hospital" aria-pressed="false">1914 · Women’s ward</button><button type="button" data-src="../gallery/zg35.jpg" data-view="23" data-alt="Hospital buildings" aria-pressed="false">1914 · Grounds</button></div><div class="info"><small>04 &nbsp; / &nbsp; Survival unknown · 荣县仁济医院</small>
 <h2>Rong County General Hospital</h2><p>The mission hospital opened in 1914 and became Rong County People’s Hospital (荣县人民医院) in 1956. The hospital lists a north campus at 207 North Street (北街207号). Whether any of the buildings pictured here survive remains unclear.</p>
 <div class="location">Present north campus in Rong County, a reference point for the original hospital on Qingfu Hill.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%8D%A3%E5%8E%BF%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2%E5%9F%8E%E5%8C%97%E9%99%A2%E5%8C%BA%E5%8C%97%E8%A1%97207%E5%8F%B7&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/1383927900">OpenStreetMap ↗</a></div>
 <details><summary>Photograph and sources</summary>
-<a href="../gallery/#view-60">Gallery</a> · <a href="../sichuan/#scan-203">Our West China Mission, p. 199</a> · <a href="https://www.zgrxrmyy.cn/M/Hospital/History.html">Hospital history</a> · <a href="https://www.zgrxrmyy.cn/M/yzb.html">Campus addresses</a> · <a href="https://www.myhxf.org/documents/rongxian-huaxi.htm">Original location</a></details></div></article></div></main>
-<footer>One location remains open. Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<a class="credit" href="../gallery/#view-60">Gallery</a> · <a href="../sichuan/#scan-203">Our West China Mission, p. 199</a> · <a href="https://www.zgrxrmyy.cn/M/Hospital/History.html">Hospital history</a> · <a href="https://www.zgrxrmyy.cn/M/yzb.html">Campus addresses</a> · <a href="https://www.myhxf.org/documents/rongxian-huaxi.htm">Original location</a></details></div></article>
+<article data-key="wangye" data-lat="29.349159" data-lon="104.767733">
+<a href="../gallery/fu-4.jpg"><img src="../gallery/fu-4.jpg" alt="Wangye Temple (王爷庙) and its surroundings"></a>
+<div class="choices"><button type="button" data-src="../gallery/fu-4.jpg" data-view="74" data-alt="Wangye Temple (王爷庙) and its surroundings" aria-pressed="true">1916 · Temple</button><button type="button" data-src="../gallery/sg-057.jpg" data-view="40" data-alt="A bend below Wangye Temple and brine lifting" aria-pressed="false">1919 · River bend</button></div>
+<div class="info"><small>05 &nbsp; / &nbsp; Standing · 沙湾王爷庙</small>
+<h2>Wangye Temple</h2><p>Salt shippers paid for this temple at the bend in the Fuxi River. Its stage, courtyard and main hall still follow a single axis. Sichuan listed it for provincial protection in 1988. Compare the roofline in the 1916 view with the riverfront today.</p>
+<div class="location"><b>Shawan riverfront, Ziliujing</b><br>Temple grounds on the riverbank. The 1919 plate shows the bend below the temple.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E6%B2%99%E6%B9%BE%E7%8E%8B%E7%88%B7%E5%BA%99&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/660089511">OpenStreetMap ↗</a></div>
+<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-74">Gallery caption</a> · <a href="https://www.zgm.cn/content/66cabce45a996">Riverfront photographs and history</a> · <a href="https://www.zgm.cn/html/a/2014/1107/45804.html">The riverside stage</a></details></div></article>
+<article data-key="xiqin" data-lat="29.351698" data-lon="104.768448">
+<a href="../ziliujing/map-11.png"><img src="../ziliujing/map-11.png" alt="Fu Chongju’s 1916 street plan"></a>
+
+<div class="info"><small>06 &nbsp; / &nbsp; Now a museum · 西秦会馆</small>
+<h2>Xiqin Guild Hall</h2><p>In 1916 Fu Chongju listed the Shaanxi Temple (陕西庙) on Xinglong Street. Salt merchants from Shaanxi built the hall. After serving as municipal offices, it opened as Zigong’s Salt History Museum on 1 October 1959.</p>
+<div class="location"><b>Jiefang Road, Ziliujing</b><br>Museum grounds. The historical image is Fu’s 1916 street plan of Ziliujing.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E5%B8%82%E7%9B%90%E4%B8%9A%E5%8E%86%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A6%86%E8%A5%BF%E7%A7%A6%E4%BC%9A%E9%A6%86&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/500311765">OpenStreetMap ↗</a></div>
+<details><summary>Historical image and sources</summary><a href="../ziliujing/#p11">1916 plan</a> · <a href="../ziliujing/#p36">Fu’s temple directory</a> · <a href="https://cpc.people.com.cn/n1/2020/0602/c367676-31732604.html">How the hall became a museum</a> · <a href="https://www.zgm.cn/content/66e26eb04c9c8">Architectural photographs</a></details></div></article>
+<article data-key="lingnan" data-lat="29.351589" data-lon="104.764768">
+<a href="../gallery/zg4.jpg"><img src="../gallery/zg4.jpg" alt="The guild hall courtyard"></a>
+<div class="choices"><button type="button" data-src="../gallery/zg4.jpg" data-view="14" data-alt="The guild hall courtyard" aria-pressed="true">1909 · Courtyard</button><button type="button" data-src="../gallery/zg5.jpg" data-view="15" data-alt="Rooflines above the courtyard" aria-pressed="false">Rooflines</button><button type="button" data-src="../gallery/zg6.jpg" data-view="16" data-alt="A view from the steps" aria-pressed="false">Steps</button></div>
+<div class="info"><small>07 &nbsp; / &nbsp; Approximate area · 自流井岭南会馆</small>
+<h2>Lingnan Guild Hall</h2><p>The 1909 captions place this hall in Ziliujing. Fu Chongju recorded the Guangdong merchants’ Nanhua Palace on Zheng Street, now part of Jiefang Road. This is a possible match. Gongjing has a separate hall with the same name. The fate of the photographed building is unresolved.</p>
+<div class="location"><b>Old Zheng Street, Ziliujing</b><br>Wenzhou Shopping Centre marks the historic street area. The hall’s precise plot is unknown.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E6%B8%A9%E5%B7%9E%E5%95%86%E5%9F%8E%E8%A7%A3%E6%94%BE%E8%B7%AF&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/500311769">OpenStreetMap ↗</a></div>
+<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-14">Gallery caption</a> · <a href="https://www.zgm.cn/content/5efeecfa35e14">1909 photo captions</a> · <a href="https://www.zgm.cn/content/69e993257df91">Merchants and halls</a> · <a href="https://www.zgm.cn/content/5eba5adc0ed5b">Street history</a> · <a href="https://www.zgm.cn/content/646f082c2de9d">Gongjing namesake</a></details></div></article>
+<article data-key="buddha" data-lat="29.45559" data-lon="104.428751">
+<a href="../gallery/zg27.jpg"><img src="../gallery/zg27.jpg" alt="The Great Buddha and the hillside"></a>
+<div class="choices"><button type="button" data-src="../gallery/zg27.jpg" data-view="19" data-alt="The Great Buddha and the hillside" aria-pressed="true">1911 · Hillside</button><button type="button" data-src="../gallery/zg28.jpg" data-view="20" data-alt="The face of the Great Buddha" aria-pressed="false">Face detail</button></div>
+<div class="info"><small>08 &nbsp; / &nbsp; Hall replaced · 荣县大佛寺</small>
+<h2>Great Buddha Temple</h2><p>The cliff carving in these 1911 photographs survives. The old main hall had become unsafe by late 1986 and was dismantled. Workers reinforced the stone arch and completed Foguang Pavilion and a new protective building in January 1990. Today visitors can climb four levels beside the Buddha.</p>
+<div class="location"><b>Dafo Cliff, Rong County</b><br>The marker locates the carving. The buildings in front of it have changed.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%8D%A3%E5%8E%BF%E5%A4%A7%E4%BD%9B%E5%AF%BA&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/node/12813647145">OpenStreetMap ↗</a></div>
+<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-19">Gallery caption</a> · <a href="https://www.zgm.cn/content/5eba5a2cefca8">Rebuilding history</a> · <a href="https://www.zgm.cn/content/67d8fe6cc5707">2025 photographs</a></details></div></article>
+<article data-key="yuwang" data-lat="29.184701" data-lon="105.002424">
+<a href="../gallery/zg26.jpg"><img src="../gallery/zg26.jpg" alt="Carved gateway of Yuwang Palace"></a>
+
+<div class="info"><small>09 &nbsp; / &nbsp; Approximate street · 富顺禹王宫</small>
+<h2>Yuwang Palace</h2><p>A local history of Fushun places the carved gate photographed in 1909 at Duxian Street (都宪街) and Guihua Street (桂花街) in the eastern part of the old town. The record leaves the gate’s fate open.</p>
+<div class="location"><b>Guihua Street, Fushun</b><br>The marker identifies today’s Guihua Street. The exact position of the gateway remains uncertain.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E5%B8%82%E5%AF%8C%E9%A1%BA%E5%8E%BF%E6%A1%82%E8%8A%B1%E8%A1%97&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/901086799">OpenStreetMap ↗</a></div>
+<details><summary>Historical image and sources</summary><a class="credit" href="../gallery/#view-17">Gallery caption</a> · <a href="https://webtv.i2863.com/fssjt/gd/xw/27862056.shtml">Fushun photo history</a> · <a href="https://www.thepaper.cn/newsDetail_forward_8961204">Old town street plan</a></details></div></article></div></main>
+<footer>Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
 <script src="leaflet/leaflet.js"></script>
 <script>
 const cards=[...document.querySelectorAll('article')]
 const links=[...document.querySelectorAll('#places a')]
 const points=cards.map(c=>[Number(c.dataset.lat),Number(c.dataset.lon)])
 const error=document.querySelector('#error')
+for(const button of document.querySelectorAll('.choices button')){
+ button.onclick=()=>{
+  const card=button.closest('article')
+  const img=card.querySelector('img')
+  img.src=img.parentNode.href=button.dataset.src
+  img.alt=button.dataset.alt
+  card.querySelector('.credit').href='../gallery/#view-'+button.dataset.view
+  card.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button))
+ }
+}
 let map,markers=[]
 function select(){
+ const photo=new URLSearchParams(location.search).get('photo')
  const index=Math.max(0,cards.findIndex(c=>c.dataset.key===location.hash.slice(1)))
  cards.forEach((c,i)=>{
   c.hidden=i!==index
   if(i===index)links[i].setAttribute('aria-current','location')
   else links[i].removeAttribute('aria-current')
  })
+ if(photo && !cards[index].dataset.initialized){
+  const target=[...cards[index].querySelectorAll('.choices button')].find(b=>b.dataset.view===photo)
+  target?.click()
+  cards[index].dataset.initialized='true'
+ }
  if(!map)return
  map.invalidateSize({pan:false})
- map.setView(points[index],index===3?16:15,{animate:false})
+ map.setView(points[index],[3,7,8].includes(index)?16:15,{animate:false})
  markers.forEach((m,i)=>{
   m.getElement().classList.toggle('active',i===index)
   m.setZIndexOffset(i===index?100:0)
