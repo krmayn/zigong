@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zigong then and now · Historical map</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+*{box-sizing:border-box}body{max-width:1450px;padding:0 4vw 32px;margin:auto;background:#faf8f1;color:#24352e;font:17px/1.48 Georgia,serif}
+nav,small,.location,details,footer,#places,#error{font:15px/1.5 system-ui}nav{border-top:5px solid #963820;padding:17px 0;display:flex;gap:18px;flex-wrap:wrap}
+a{color:#145646;text-underline-offset:4px}h1,h2{margin:0;font-weight:400;line-height:1.12}h1{font-size:clamp(39px,5vw,73px);letter-spacing:-.035em}h2{font-size:clamp(27px,2.4vw,40px);margin-top:4px}small{color:#913821;font-weight:600}
+p{margin:10px 0}#places{display:flex;gap:7px;margin:18px 0 12px;flex-wrap:wrap}#places a{border:1px solid #bfbfb0;text-decoration:none;padding:8px 13px;border-radius:4px}#places b{margin-right:6px}#places a:hover,#places [aria-current]{background:#164f43;color:white}
+main{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid #ccc7b8;background:#fffef9}
+#map{min-height:580px;background:#e1e4da}article img{width:100%;height:clamp(190px,27vh,320px);display:block;object-fit:contain;background:#eeeade}
+.info{padding:18px 22px}.location,footer{border-top:1px solid #d6d2c5;padding-top:12px;margin-top:14px}summary{cursor:pointer;color:#145646}details{margin-top:12px}
+.pin{background:#164f43;color:white;border-radius:50%;border:2px solid white;box-shadow:0 1px 5px #0006;text-align:center;font:bold 16px/30px system-ui}.pin.active{background:#963820;outline:4px solid #96382040}
+@media(max-width:800px){main{display:block}#map{height:36vh;min-height:245px}#places a{padding:6px 9px}#places,nav{font-size:14px}nav{gap:12px}.info{padding:14px}article img{height:180px}}
+</style></head><body>
+<nav><a href="/">自贡 · zigong.fyi</a><a href="../">Archive</a><a href="../gallery/">Photographs</a><a href="../sichuan/">Mission book</a></nav>
+<small>今昔地图　 /　 THE CANADIAN MISSION</small>
+<h1>Zigong then and now</h1>
+<p>Choose a photograph published in 1920 to see the grounds today. Numbers mark modern landmarks and campuses. Historical camera positions are approximate or unknown.</p>
+<div id="places"><a href="#church"><b>1</b> Church</a>
+<a href="#school"><b>2</b> Girls’ school</a>
+<a href="#hospital"><b>3</b> Renji Hospital</a>
+<a href="#rong"><b>4</b> Rong County</a></div>
+<main><div id="map" aria-label="Present-day street map of Zigong"></div>
+<div aria-live="polite"><p id="error" hidden>Map unavailable. Use the Baidu or OpenStreetMap links below.</p>
+<article data-key="church" data-lat="29.350227" data-lon="104.759453">
+<a href="../gallery/mission-217.jpg"><img src="../gallery/mission-217.jpg" alt="Tongzi’ao Gospel Church, published in 1920"></a>
+<div class="info"><small>01 &nbsp; / &nbsp; Standing · 桐梓坳福音堂</small>
+<h2>Tongzi’ao Gospel Church</h2><p>Completed in 1911, the church at 桐梓坳 underwent roof repairs in 2019. The old sanctuary became an exhibition space for local Christian history in 2020. A city history walk ended here in 2025.</p>
+<div class="location">Church grounds near the school. The outline of the 1911 sanctuary is uncertain.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E5%B8%82%E8%87%AA%E6%B5%81%E4%BA%95%E5%8C%BA%E6%A1%90%E6%A2%93%E5%9D%B3%E5%9F%BA%E7%9D%A3%E6%95%99%E5%A0%82&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/920700924">OpenStreetMap ↗</a></div>
+<details><summary>Photograph and sources</summary>
+<a href="../gallery/#view-62">Gallery</a> · <a href="../sichuan/#scan-217">Our West China Mission, p. 213</a> · <a href="https://www.sohu.com/a/427572751_245023">2019 photographs, figs. 10–11</a> · <a href="https://www.zgm.cn/content/5eb6cbf989bbd">Exhibition</a> · <a href="https://www.zgm.cn/content/68149a1f9c0ec">2025 walk</a></details></div></article>
+<article data-key="school" data-lat="29.351228" data-lon="104.760168">
+<a href="../gallery/mission-265.jpg"><img src="../gallery/mission-265.jpg" alt="Peide Girls’ School, published in 1920"></a>
+<div class="info"><small>02 &nbsp; / &nbsp; Demolished · 培德女子中学</small>
+<h2>Peide Girls’ School</h2><p>Laura Hambley’s boarding school stood on the hillside at Tongzi’ao. Bombing damaged the campus in 1939. Pupils returned in 1942. The school became part of Zigong No. 1 Middle School (自贡一中). The three-storey brick building came down in the early 1980s.</p>
+<div class="location">Tongzi’ao campus of Zigong No. 1 Middle School. The exact site of the boarding house is uncertain.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E4%B8%80%E4%B8%AD%E6%A1%90%E6%A2%93%E5%9D%B3%E6%A0%A1%E5%8C%BA&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/node/3547397829">OpenStreetMap ↗</a></div>
+<details><summary>Photograph and sources</summary>
+<a href="../gallery/#view-65">Gallery</a> · <a href="../sichuan/#scan-265">Our West China Mission, p. 261</a> · <a href="https://www.canadanewsreport.com/2021/04/19/8568/">Hambley and the school</a></details></div></article>
+<article data-key="hospital" data-lat="29.355589" data-lon="104.762214">
+<a href="../gallery/mission-397.jpg"><img src="../gallery/mission-397.jpg" alt="Renji Hospital, published in 1920"></a>
+<div class="info"><small>03 &nbsp; / &nbsp; Ward demolished · 自流井仁济医院</small>
+<h2>Renji Hospital</h2><p>The three-storey ward on Yutai Mountain came down in 1975 or 1976. Accounts differ by one year. A 1914 residence for Canadian doctors still stood in 2019 on the grounds of Zigong First People’s Hospital (自贡市第一人民医院).</p>
+<div class="location">Hospital grounds on Yutai Mountain. The smaller doctors’ house is a separate building.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%87%AA%E8%B4%A1%E5%B8%82%E7%AC%AC%E4%B8%80%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2%E6%9C%AC%E9%83%A8&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/500311753">OpenStreetMap ↗</a></div>
+<details><summary>Photograph and sources</summary>
+<a href="../gallery/#view-66">Gallery</a> · <a href="../sichuan/#scan-397">Our West China Mission, p. 393</a> · <a href="https://www.sohu.com/a/474605731_121123711">Ward photographs and 1975 account</a> · <a href="https://www.sohu.com/a/427572751_245023">Doctors’ house and 1976 account</a></details></div></article>
+<article data-key="rong" data-lat="29.462106" data-lon="104.413088">
+<a href="../gallery/mission-203.jpg"><img src="../gallery/mission-203.jpg" alt="Rong County General Hospital, published in 1920"></a>
+<div class="info"><small>04 &nbsp; / &nbsp; Survival unknown · 荣县仁济医院</small>
+<h2>Rong County General Hospital</h2><p>The mission hospital opened in 1914 and became Rong County People’s Hospital (荣县人民医院) in 1956. The hospital lists a north campus at 207 North Street (北街207号). Whether any of the buildings pictured here survive remains unclear.</p>
+<div class="location">Present north campus in Rong County, a reference point for the original hospital on Qingfu Hill.<br><a href="https://api.map.baidu.com/uri/v1/search?query=%E8%8D%A3%E5%8E%BF%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2%E5%9F%8E%E5%8C%97%E9%99%A2%E5%8C%BA%E5%8C%97%E8%A1%97207%E5%8F%B7&amp;region=%E8%87%AA%E8%B4%A1%E5%B8%82&amp;output=html&amp;src=webapp.zigong.fyi">Search Baidu Maps ↗</a> · <a href="https://www.openstreetmap.org/way/1383927900">OpenStreetMap ↗</a></div>
+<details><summary>Photograph and sources</summary>
+<a href="../gallery/#view-60">Gallery</a> · <a href="../sichuan/#scan-203">Our West China Mission, p. 199</a> · <a href="https://www.zgrxrmyy.cn/M/Hospital/History.html">Hospital history</a> · <a href="https://www.zgrxrmyy.cn/M/yzb.html">Campus addresses</a> · <a href="https://www.myhxf.org/documents/rongxian-huaxi.htm">Original location</a></details></div></article></div></main>
+<footer>One location remains open. Can you identify the building behind the <a href="../sichuan/#scan-211">Bible training class on page 207</a>? The caption gives only Ziliujing. · <a href="../gallery/">All photographs</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<script src="leaflet/leaflet.js"></script>
+<script>
+const cards=[...document.querySelectorAll('article')]
+const links=[...document.querySelectorAll('#places a')]
+const points=cards.map(c=>[Number(c.dataset.lat),Number(c.dataset.lon)])
+const error=document.querySelector('#error')
+let map,markers=[]
+function select(){
+ const index=Math.max(0,cards.findIndex(c=>c.dataset.key===location.hash.slice(1)))
+ cards.forEach((c,i)=>{
+  c.hidden=i!==index
+  if(i===index)links[i].setAttribute('aria-current','location')
+  else links[i].removeAttribute('aria-current')
+ })
+ if(!map)return
+ map.invalidateSize({pan:false})
+ map.setView(points[index],index===3?16:15,{animate:false})
+ markers.forEach((m,i)=>{
+  m.getElement().classList.toggle('active',i===index)
+  m.setZIndexOffset(i===index?100:0)
+ })
+}
+select()
+window.addEventListener('hashchange',select)
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.hash;select()}))
+if(window.L){
+ map=L.map('map',{scrollWheelZoom:false, maxZoom:19,minZoom:8}).setView(points[Math.max(0,links.findIndex(a=>a.hash===location.hash))],15)
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19
+ }).on('tileerror',()=>error.hidden=false).on('tileload',()=>error.hidden=true).addTo(map)
+ markers=points.map((p,i)=>L.marker(p,{title:links[i].textContent,alt:links[i].textContent,
+ icon:L.divIcon({className:'pin',html:String(i+1),iconSize:[34,34]})})
+ .on('click',()=>{location.hash=cards[i].dataset.key;select()}).addTo(map))
+ select()
+ markers.forEach((m,i)=>m.getElement().setAttribute('aria-label',links[i].textContent))
+ new ResizeObserver(()=>map.invalidateSize()).observe(document.querySelector('#map'))
+}else{error.hidden=false;document.querySelector('#map').hidden=true}
+</script></body></html>
