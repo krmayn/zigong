@@ -9,6 +9,16 @@ The six localized /river/ pages share River.astro, the labels in src/i18n/river.
 - [The site's Shawan study](/archive/buildings/wangye/) includes the 1929 photograph used for the roof silhouette, stage and quay wall. [The temple history](https://cbgc.scol.com.cn/custom/174109) describes the surviving riverside stage.
 - The landing and boiling room combine Yangtse Corporation photographs YC-s26, YC-s34 and YC-s18 from the University of Bristol collection. The workshop location, workers, lighting and timing are invented. The two sound loops are derived from the generated soundtrack of the site's saltworks film.
 
+[Zigong’s account of Shanhou Bridge](https://www.zgm.cn/content/5eba5ac7a71ca) places it between Huojingtuo and Zhangjiatuo. The journey passes the bridge first. The [curve around Wangyemiao](https://www.zgm.cn/content/652bb0253b9e7) follows a simplified trace of the [Fuxi at Shawan](https://www.openstreetmap.org/way/660089511) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The model shortens the reaches between stops and takes the temple wall and roofline from historical views. The saltworks is a composite. Observations at Shenhaijing informed the furnace plaster, bamboo covers, timber supports and winding drum.
+
+## Landings and saltworks
+
+The visitor boat slows at the salt landing before going ashore. Open /en/river/#landing for the water view or #wharf for the quay. The other close views are #saltworks, #brine and #scales. The same fragments work in all six languages.
+
+The two landings share a 36-second cycle. Four porters have staggered round trips. Each tips two baskets, walks back empty and collects salt for the next boat. A boat stays for 21 seconds at each landing and carries its first load downstream. Boats enter and leave beyond the visible bends. Some covered boats remain moored along the banks. The schedule, loading apparatus and division of cargo are illustrative.
+
+Run `node --test tests/river.test.js` to check gait continuity, cargo transfer, berth occupancy and hull clearance.
+
 ## Rendering
 
 The [Astra examples](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/main/cases/3d.md) informed the choice of an in-browser world. The water uses the Three.js Water add-on with procedurally generated normals, following the [Three.js ocean example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_shaders_ocean.html). Static architecture is batched by reach. Moving limbs share instanced geometry. The camera, reflections, gestures and steam run on one scene clock. Opening the notes pauses it.

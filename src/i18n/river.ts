@@ -12,12 +12,12 @@ export const ride: Record<
 > = {
   zh: {
     name: "船游釜溪河",
-    points: ["张家沱码头", "善后桥", "王爷庙", "盐场码头", "盐灶房"],
+    points: ["善后桥", "张家沱码头", "王爷庙", "盐场码头", "盐灶房"],
     details: [
-      "釜溪河在富台山下转弯，盐船曾在此装卸货物。",
       "盐商集资修建的七孔石桥于1925年落成。",
+      "釜溪河在富台山下转弯，盐船曾在此装卸货物。",
       "沙湾河岸高高的石堡坎上，王爷庙的戏楼留存至今。",
-      "挑夫走过河埠，身后是高耸的井架。",
+      "挑夫把盐倒进船舱。满载的船离岸后，下一艘船随即靠岸。",
       "灶工搅动锅中卤水，水分蒸发，盐逐渐结晶。",
     ],
     controls: [
@@ -40,17 +40,17 @@ export const ride: Record<
   en: {
     name: "Fuxi River by boat",
     points: [
-      "Zhangjiatuo Wharf",
       "Shanhou Bridge",
+      "Zhangjiatuo Wharf",
       "Wangyemiao",
       "Salt landing",
       "Boiling house",
     ],
     details: [
-      "Below Futai Hill, salt boats stopped to transfer cargo where the Fuxi turns east.",
       "Salt merchants funded this seven-arch stone bridge, completed in 1925.",
+      "Below Futai Hill, salt boats stopped to transfer cargo where the Fuxi turns east.",
       "The theatre at Wangye Temple still rises above the stone river wall at Shawan.",
-      "Porters cross the quay below the timber drilling towers.",
+      "Porters tip baskets of salt into the hold. As one boat casts off, another pulls alongside.",
       "Workers stir the brine as water evaporates and salt crystals form.",
     ],
     controls: [
@@ -72,12 +72,12 @@ export const ride: Record<
   },
   ja: {
     name: "釜渓河の舟旅",
-    points: ["張家沱の船着場", "善後橋", "王爺廟", "塩の船着場", "製塩小屋"],
+    points: ["善後橋", "張家沱の船着場", "王爺廟", "塩の船着場", "製塩小屋"],
     details: [
-      "富台山の麓で川は東へ曲がり、塩の積み替えが行われた。",
       "塩商が出資した七つのアーチを持つ石橋は1925年に完成した。",
+      "富台山の麓で川は東へ曲がり、塩の積み替えが行われた。",
       "沙湾の川岸の石垣には、今も王爺廟の芝居舞台が残る。",
-      "やぐらの下で、天秤棒を担ぐ人々が河岸を行き交う。",
+      "運び手がかごの塩を船倉に移す。塩を積んだ船が離れると、次の船が着く。",
       "職人が釜のかん水をかき混ぜる。水分が蒸発し、塩が結晶になる。",
     ],
     controls: [
@@ -99,12 +99,12 @@ export const ride: Record<
   },
   ko: {
     name: "푸시허 뱃길",
-    points: ["장자퉈 나루", "산허우교", "왕예먀오", "소금 나루", "제염 작업장"],
+    points: ["산허우교", "장자퉈 나루", "왕예먀오", "소금 나루", "제염 작업장"],
     details: [
-      "푸타이산 아래에서 강이 동쪽으로 굽는 지점에 배를 대고 소금을 옮겼다.",
       "소금 상인의 출자로 지은 일곱 개의 아치가 있는 돌다리는 1925년에 완공됐다.",
+      "푸타이산 아래에서 강이 동쪽으로 굽는 지점에 배를 대고 소금을 옮겼다.",
       "사완 강가의 높은 석벽 위에 왕예먀오의 옛 무대가 남아 있다.",
-      "시추탑 아래 나루에서 짐꾼들이 소금을 나른다.",
+      "짐꾼들이 바구니의 소금을 배에 쏟아붓는다. 소금을 실은 배가 떠나면 다음 배가 들어온다.",
       "일꾼들이 소금물을 젓는다. 물이 증발하면서 소금 결정이 생긴다.",
     ],
     controls: [
@@ -127,17 +127,17 @@ export const ride: Record<
   es: {
     name: "En barca por el río Fuxi",
     points: [
-      "Muelle de Zhangjiatuo",
       "Puente Shanhou",
+      "Muelle de Zhangjiatuo",
       "Wangyemiao",
       "Muelle de la sal",
       "Las calderas",
     ],
     details: [
-      "Al pie del monte Futai, las barcas trasbordaban la sal donde el río gira al este.",
       "Los mercaderes de sal financiaron este puente de piedra de siete arcos, terminado en 1925.",
+      "Al pie del monte Futai, las barcas trasbordaban la sal donde el río gira al este.",
       "El teatro del templo Wangye se conserva sobre el muro de piedra de Shawan.",
-      "Los cargadores cruzan el muelle al pie de las torres de perforación.",
+      "Los cargadores vacían sus cestas de sal en la bodega. Cuando una barca zarpa, otra se acerca al muelle.",
       "Los trabajadores remueven la salmuera mientras el agua se evapora y la sal cristaliza.",
     ],
     controls: [
@@ -160,17 +160,17 @@ export const ride: Record<
   fr: {
     name: "En barque sur la Fuxi",
     points: [
-      "Quai de Zhangjiatuo",
       "Pont Shanhou",
+      "Quai de Zhangjiatuo",
       "Wangyemiao",
       "Quai du sel",
       "Les salines",
     ],
     details: [
-      "Au pied du mont Futai, les bateliers transbordaient le sel au coude de la rivière.",
       "Des marchands de sel ont financé ce pont de pierre à sept arches, achevé en 1925.",
+      "Au pied du mont Futai, les bateliers transbordaient le sel au coude de la rivière.",
       "Le théâtre du temple Wangye domine encore le mur de pierre sur la rive de Shawan.",
-      "Les porteurs traversent le quai au pied des tours de forage.",
+      "Les porteurs vident leurs paniers de sel dans la cale. Dès qu’une barque largue les amarres, la suivante accoste.",
       "Les ouvriers remuent la saumure. L’eau s’évapore et le sel cristallise.",
     ],
     controls: [

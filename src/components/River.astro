@@ -3,8 +3,14 @@ import {asLocale, localizedUrl} from '../i18n/utils';
 import {ride} from '../i18n/river';
 import {htmlLang} from '../i18n/ui';
 const lang=asLocale(Astro.currentLocale), data=ride[lang], c=data.controls;
-const photos=['zhangjiatuo/river-bend-undated.jpg','gallery/yc-s26.jpg','gallery/zg11.jpg','gallery/yc-s34.jpg','gallery/yc-s18.jpg'];
-const links=['/archive/zhangjiatuo/','https://www.zgm.cn/html/a/2013/0714/40844.html','/archive/buildings/wangye/', localizedUrl(lang,'heritage')+'#saltworks',localizedUrl(lang,'heritage')+'#saltworks'];
+const views=['saltworks','brine','scales','wharf'];
+const labels={
+ zh:['灶房','盐锅','称盐','装船'],en:['Pans','Brine','Scales','Loading'],
+ ja:['製塩所','塩釜','天秤','船積み'],ko:['작업장','소금솥','저울','선적'],
+ es:['Hornos','Salmuera','Balanza','Carga'],fr:['Fours','Saumure','Pesée','Chargement']
+}[lang];
+const photos=['','zhangjiatuo/river-bend-undated.jpg','gallery/zg11.jpg','gallery/yc-s34.jpg','gallery/yc-s18.jpg'];
+const links=['https://www.zgm.cn/html/a/2013/0714/40844.html','/archive/zhangjiatuo/','/archive/buildings/wangye/', localizedUrl(lang,'heritage')+'#saltworks',localizedUrl(lang,'heritage')+'#saltworks'];
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -22,6 +28,7 @@ const links=['/archive/zhangjiatuo/','https://www.zgm.cn/html/a/2013/0714/40844.
  <button id="sound" title={c[8]} aria-label={c[8]} aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z"/><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
  <button id="info" title={c[5]} aria-label={c[5]}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg></button>
 </header>
+<div id="benches" hidden>{views.map((v,i)=><button data-view={v}>{labels[i]}</button>)}</div>
 <div id="pad" hidden>
  {['w','a','s','d'].map((k,i)=><button data-key={k}>{['↑','←','↓','→'][i]}</button>)}
 </div>
@@ -35,7 +42,7 @@ const links=['/archive/zhangjiatuo/','https://www.zgm.cn/html/a/2013/0714/40844.
  <nav aria-label={c[10]}>
  <input type="range" aria-label={c[10]} id="progress" min="0" max="186" step="0.01" value="0"/>
  <div class="stops">
- {data.points.map((name,i)=><button data-stop={i} data-name={name} data-info={data.details[i]} data-photo={'/archive/'+photos[i]} data-link={links[i]}>{name}</button>)}
+ {data.points.map((name,i)=><button data-stop={i} data-name={name} data-info={data.details[i]} data-photo={photos[i]?'/archive/'+photos[i]:undefined} data-link={links[i]}>{name}</button>)}
  </div>
  </nav>
  </div>
@@ -44,7 +51,7 @@ const links=['/archive/zhangjiatuo/','https://www.zgm.cn/html/a/2013/0714/40844.
  <form method="dialog"><strong>{c[5]}</strong><button aria-label={c[7]}>×</button></form>
  <img id="plate" alt="" /><p id="caption"></p>
  <a id="archive" target="_blank" rel="noopener">{c[6]} ↗</a>
- <p>{data.note}</p><p>{data.hint}</p>
+ <p>{data.note}</p><a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><p>{data.hint}</p>
 </dialog>
 <div id="fallback" hidden><a href={localizedUrl(lang,'heritage')+'#saltworks'}>{data.points[4]} · 0:26 ↗</a></div>
 <script>
@@ -91,6 +98,9 @@ const links=['/archive/zhangjiatuo/','https://www.zgm.cn/html/a/2013/0714/40844.
  input::-moz-range-track{background:var(--line);height:2px}input::-moz-range-thumb{background:#ffcf77;border:none}
  .stops{display:flex;justify-content:space-between;gap:12px}
  .stops button{min-height:32px;font-size:clamp(12px,1.1vw,16px);font-weight:500}
+ #benches{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 52px);left:var(--g);display:flex;padding:3px;background:#112321bf;border-radius:25px;font-size:clamp(11px,3vw,13px)}
+ #benches button{padding:0 clamp(6px,2.4vw,14px);height:34px;border-radius:24px}
+ #benches button[aria-current=true]{background:#ffe0a3;color:#192626}
  #pad{position:fixed;right:var(--g);bottom:210px;display:grid;grid-template-columns:repeat(3,46px);gap:3px;z-index:2}
  #pad button{font-size:22px;background:#1022279c;border:1px solid #fffa;touch-action:none;user-select:none}
  #pad button:first-child{grid-column:2}
