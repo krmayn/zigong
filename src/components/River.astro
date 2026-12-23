@@ -1,0 +1,112 @@
+---
+import {asLocale, localizedUrl} from '../i18n/utils';
+import {ride} from '../i18n/river';
+import {htmlLang} from '../i18n/ui';
+const lang=asLocale(Astro.currentLocale), data=ride[lang], c=data.controls;
+const photos=['zhangjiatuo/river-bend-undated.jpg','gallery/yc-s26.jpg','gallery/zg11.jpg','gallery/yc-s34.jpg','gallery/yc-s18.jpg'];
+const links=['/archive/zhangjiatuo/','https://www.zgm.cn/html/a/2013/0714/40844.html','/archive/buildings/wangye/', localizedUrl(lang,'heritage')+'#saltworks',localizedUrl(lang,'heritage')+'#saltworks'];
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>{data.name} · Zigong 自贡</title>
+<meta name="description" content={data.note}/><link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+<canvas aria-label={data.name}></canvas>
+<header>
+ <a href={localizedUrl(lang,'')} aria-label={c[9]}><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>自贡</a>
+ <span>{data.name}</span>
+ <button id="center" title={c[4]} aria-label={c[4]}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6M12 17v6M1 12h6m10 0h6"/></svg></button>
+ <button id="sound" title={c[8]} aria-label={c[8]} aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z"/><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+ <button id="info" title={c[5]} aria-label={c[5]}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg></button>
+</header>
+<div id="pad" hidden>
+ {['w','a','s','d'].map((k,i)=><button data-key={k}>{['↑','←','↓','→'][i]}</button>)}
+</div>
+<footer>
+ <div class="title">
+   <button id="place" aria-haspopup="dialog">{data.points[0]}</button>
+   <button id="land" hidden data-enter={c[2]} data-back={c[3]}>{c[2]}</button>
+ </div>
+ <div class="navigation">
+ <button id="play" aria-label={c[0]} data-start={c[0]} data-pause={c[1]} data-replay={c[11]}><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="go" d="M7 4v16l13-8z"/></svg></button>
+ <nav aria-label={c[10]}>
+ <input type="range" aria-label={c[10]} id="progress" min="0" max="186" step="0.01" value="0"/>
+ <div class="stops">
+ {data.points.map((name,i)=><button data-stop={i} data-name={name} data-info={data.details[i]} data-photo={'/archive/'+photos[i]} data-link={links[i]}>{name}</button>)}
+ </div>
+ </nav>
+ </div>
+</footer>
+<dialog id="notes">
+ <form method="dialog"><strong>{c[5]}</strong><button aria-label={c[7]}>×</button></form>
+ <img id="plate" alt="" /><p id="caption"></p>
+ <a id="archive" target="_blank" rel="noopener">{c[6]} ↗</a>
+ <p>{data.note}</p><p>{data.hint}</p>
+</dialog>
+<div id="fallback" hidden><a href={localizedUrl(lang,'heritage')+'#saltworks'}>{data.points[4]} · 0:26 ↗</a></div>
+<script>
+ import {river} from '../river/world.js';
+ const el=(id:string)=>document.getElementById(id)!;
+ const panel=el('notes') as HTMLDialogElement;
+ el('info').onclick=el('place').onclick=()=>panel.showModal();
+ panel.onclick=e=>{if(e.target===panel)panel.close()};
+ try{river(document.querySelector('canvas')!)}catch(e){console.error(e);el('fallback').hidden=false}
+</script>
+</body>
+</html>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;color:#fff9e8;background:#1b2d2e url(/films/river.jpg) center/cover;font:15px system-ui,sans-serif;overflow:hidden;--g:clamp(16px,4vw,62px)}
+ canvas{width:100%;height:100%;position:fixed;inset:0;touch-action:none;cursor:grab}
+ canvas:active{cursor:grabbing}
+ a,button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;text-decoration:none;padding:0;touch-action:manipulation}
+ button:hover,a:hover,[aria-current=true]{color:#ffcf77}
+ :focus-visible{outline:2px solid #ffcf77;outline-offset:3px}
+ [hidden],.on,[aria-pressed=true] .mute,[data-running=true] .go,[data-running=false] .pause{display:none!important}
+ [aria-pressed=true] .on{display:block}
+ header,footer{position:fixed;left:0;right:0;padding-inline:var(--g);pointer-events:none;text-shadow:0 1px 5px #101918}
+ header>*,footer button,nav{pointer-events:auto}
+ header,header a,.navigation,.title,form{display:flex;align-items:center}
+ header{top:0;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:65px;background:linear-gradient(#0b1b20aa,transparent);gap:4px}
+ header a{font:bold 24px Georgia,serif;gap:16px}
+ header span{margin:0 auto 0 16px;padding-left:16px;border-left:1px solid #fff7;font-size:14px;letter-spacing:.035em}
+ header button,#pad button,form button,#play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+ header button{background:#1421204a}
+ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ footer{bottom:0;padding-top:102px;padding-bottom:max(22px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#091a1dad 60%,#07171ce8)}
+ .title{gap:24px;margin-bottom:12px}
+ #place{font:500 clamp(30px,4vw,62px)/1.16 Georgia,'Noto Serif CJK SC',serif;letter-spacing:-.035em;text-shadow:0 2px 12px #1d120bab;text-align:left}
+ #place:after{content:'↗';font:400 18px system-ui;vertical-align:super;margin-left:10px;color:#ffd396}
+ #land{padding:11px 20px;border-radius:28px;color:#192626;background:#ffdc96;font-size:14px;font-weight:650}
+ .navigation{gap:24px}
+ #play{border:1px solid #fff9;flex:none;height:50px;width:50px}
+ .go{fill:currentColor;stroke:none}.pause{stroke-width:4}
+ nav{flex:1;min-width:0}
+ input{margin:0;width:100%;height:24px;appearance:none;background:transparent;display:block;cursor:ew-resize;--line:linear-gradient(to right,#ffcf77 var(--pos,0%),#fff6 var(--pos,0%))}
+ input::-webkit-slider-runnable-track{background:var(--line);height:2px}
+ input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ffcf77;margin-top:-5px}
+ input::-moz-range-track{background:var(--line);height:2px}input::-moz-range-thumb{background:#ffcf77;border:none}
+ .stops{display:flex;justify-content:space-between;gap:12px}
+ .stops button{min-height:32px;font-size:clamp(12px,1.1vw,16px);font-weight:500}
+ #pad{position:fixed;right:var(--g);bottom:210px;display:grid;grid-template-columns:repeat(3,46px);gap:3px;z-index:2}
+ #pad button{font-size:22px;background:#1022279c;border:1px solid #fffa;touch-action:none;user-select:none}
+ #pad button:first-child{grid-column:2}
+ #pad button:nth-child(2){grid-column:1}
+ dialog{max-height:86dvh;width:min(410px,92%);background:#f7eedb;color:#142826;border:0;padding:16px 24px 24px;line-height:1.5}
+ dialog::backdrop{background:#05181ab0}dialog img{width:100%;max-height:30vh;object-fit:contain;background:#2b2d26}
+ dialog a{text-decoration:underline;color:#7e3623}form{justify-content:space-between;margin-bottom:8px}form button{font-size:28px}
+ dialog p:last-child{border-top:1px solid #ab9476;padding-top:12px;margin-bottom:0}
+ #fallback{position:fixed;inset:0;display:grid;place-items:center;background:#162626d9}
+ @media(max-width:700px){
+ header a{gap:7px;font-size:19px}header span{margin-left:6px;padding-left:9px;font-size:12px}header button{width:36px;height:39px;flex:none}
+ .title{flex-wrap:wrap;gap:8px 14px;margin-bottom:6px}
+ #land{font-size:12px;padding:9px 13px}
+ .navigation{gap:12px}#play{width:40px;height:40px}
+ .stops{gap:5px;align-items:start}.stops button{font-size:11px;overflow-wrap:anywhere;flex:1}
+ #pad{bottom:238px}
+ }
+ @media(max-height:510px){header{padding-top:5px}footer{padding-bottom:5px;padding-top:58px}#place{font-size:25px}#pad{bottom:102px}.title{margin:0}}
+</style>

@@ -4,6 +4,7 @@ import { asLocale, useTranslations, localizedUrl } from '../i18n/utils';
 import { routes } from '../i18n/ui';
 import { home, type ThemeKey } from '../i18n/home';
 
+import { ride } from '../i18n/river';
 import { film } from '../i18n/saltworks';
 
 const locale = asLocale(Astro.currentLocale);
@@ -31,7 +32,7 @@ const imageByKey: Record<ThemeKey, string> = {
 <BaseLayout>
   <header class="home-hero">
     <video class="hero-film" aria-hidden="true" muted loop playsinline preload="none"
-      poster="/films/river.jpg" data-src="/films/river-loop.mp4"></video>
+      poster="/films/quay.jpg" data-src="/films/quay-loop.mp4"></video>
     <button class="motion" type="button" hidden aria-label={copy.play}
       data-play={copy.play} data-pause={copy.pause}>
       <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -43,6 +44,13 @@ const imageByKey: Record<ThemeKey, string> = {
     <div class="hero-copy">
       <h1>{t('site.name')}</h1>
       <p class="hero-lead">{content.lead}</p>
+      <div class="journeys">
+      <a class="voyage" href={localizedUrl(locale, 'river')}>
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="m2 12 10-3 10 3-4 5H6zM7 10V6h10v4M2 20q2-2 5 0t5 0 5 0 5 0"/>
+        </svg>
+        {ride[locale].name} ↗
+      </a>
       <a class="watch" href={localizedUrl(locale, routes.heritage) + '#saltworks'}>
         <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
           <path d="M1 1L13 8 1 15Z" />
@@ -50,6 +58,7 @@ const imageByKey: Record<ThemeKey, string> = {
         <span>{copy.watch}</span>
         <small>3D · 0:26</small>
       </a>
+      </div>
     </div>
   </header>
 
@@ -133,7 +142,7 @@ const imageByKey: Record<ThemeKey, string> = {
     height: 100%;
     object-fit: cover;
     object-position: 56% 54%;
-    background: center / cover url('/films/river.jpg');
+    background: center / cover url('/films/quay.jpg');
   }
   .cityscape { grid-column: 1 / -1; }
   .motion {
@@ -153,12 +162,18 @@ const imageByKey: Record<ThemeKey, string> = {
   .motion:hover { background: var(--night); }
   .motion .pause, .motion.playing .play { display: none; }
   .motion.playing .pause { display: block; }
+  .journeys { display:flex; gap:0.2rem 1.65rem; flex-wrap:wrap; align-items:center; margin-top:1.2rem; }
+  .voyage, .voyage:visited {
+    display:inline-flex; gap:0.65rem; align-items:center; padding:0.68rem 1.1rem;
+    color:#112a2e; background:#ffdc96; border-radius:24px; text-decoration:none;
+    font:650 0.94rem/1.4 var(--font-utility);
+  }
+  .voyage:hover { background:#fff2ce; color:#112a2e; }
   .watch {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     gap: 0.7rem;
-    margin-top: 1rem;
     text-decoration: none;
     font: 600 0.94rem/1.4 var(--font-utility);
   }
@@ -368,7 +383,11 @@ const imageByKey: Record<ThemeKey, string> = {
       background:
         linear-gradient(0deg, rgba(7, 18, 22, 0.82) 0%, rgba(7, 18, 22, 0.32) 72%, rgba(7, 18, 22, 0.1) 100%);
     }
-    .hero-copy { bottom: 4.5rem; }
+    .hero-copy { bottom: 1.5rem; }
+    .journeys { flex-direction:column; align-items:flex-start; }
+    .motion { bottom:auto; top:1rem; }
+    .home-hero { min-height: max(34rem,72svh); }
+    .hero-shade { background:linear-gradient(0deg,#071216ee, #07121670 64%,#07121611 100%); }
     .hero-copy h1 { font-size: clamp(4.2rem, 24vw, 8rem); }
     .watch { font-size: 0.88rem; gap: 0.5rem; }
     .strata-inner,
