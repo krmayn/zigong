@@ -339,3 +339,8 @@ main { flex: 1 0 auto; }
   .prose figure.school-portrait { display: block; }
   .prose .school-portrait figcaption { border: 0; padding: 0; }
 }
+.prose .school-gallery figure { margin: 0; }
+.prose .school-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 38rem) {
+  .prose .school-gallery { grid-template-columns: 1fr; }
+}
