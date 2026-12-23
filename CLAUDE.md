@@ -100,11 +100,12 @@ Everyday→`kids`) pending dedicated section pages + deeper rewrites. There is *
 - Before changing factual claims (festival dates, well depths, museum details),
   verify against a current source — don't assert from memory.
 
-## Photos — blur faces before posting
+## Photos
 
-Photography is the author's own. **Before adding any photo to the site, blur (or
-pixelate) every recognisable human face in it** — visitors, bystanders, children,
-anyone. This applies to **all photos, without exception**, for privacy. Faces can
+Preserve faces in historical photographs and portraits. Credit the original source and photographer when known.
+
+For the author's contemporary photography, **blur or pixelate every recognisable
+human face before posting**, including visitors, bystanders and children. Faces can
 be located with the YuNet detector (`cv2.FaceDetectorYN`, model
 `face_detection_yunet…onnx`); YuNet may miss faces that are turned away or
 occluded, so also scan the photo by eye and cover those heads manually. Obscure

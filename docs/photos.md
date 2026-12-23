@@ -4,8 +4,8 @@ Original photography by the author (kieranmaynard). Stored optimized under
 `public/images/<theme>/`, referenced by absolute path (e.g. `/images/heritage/…`).
 Always credit as the author's own ("作者摄 / Author's photo") in captions.
 
-**Privacy:** every recognisable human face must be blurred/pixelated before a
-photo is added — all photos, no exceptions (see CLAUDE.md → "Photos").
+Blur every recognisable face in contemporary photography. Preserve faces in
+historical photographs and credit the source (see CLAUDE.md → "Photos").
 
 | File | Shows | Theme | Status |
 |------|-------|-------|--------|
@@ -93,4 +93,4 @@ Stored under `public/images/businesses/`, referenced from `src/data/businesses.t
 
 To re-optimize new originals, resize to ~1300–2000px wide at mozjpeg q78 (see the
 one-off `sharp` script used in the PR that added these). **Blur every recognisable
-face before adding a photo** (see CLAUDE.md → "Photos").
+face before adding a contemporary photo** (see CLAUDE.md → "Photos").
