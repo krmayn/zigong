@@ -8,7 +8,7 @@ export function asLocale(value: string | undefined): Locale {
     : defaultLocale;
 }
 
-/** Returns a translator bound to a locale: t('nav.home'). Falls back to English. */
+/** Returns a translator bound to a locale: t('nav.home'). Falls back to the default locale. */
 export function useTranslations(locale: Locale) {
   return function t(key: keyof UI): string {
     return ui[locale][key] ?? ui[defaultLocale][key];
@@ -17,7 +17,7 @@ export function useTranslations(locale: Locale) {
 
 /**
  * Build a localized URL for a route slug ('' = home).
- * Honors prefixDefaultLocale:false (English stays at root).
+ * Honors prefixDefaultLocale:false (Chinese stays at root).
  */
 export function localizedUrl(locale: Locale, slug: string): string {
   return getRelativeLocaleUrl(locale, slug);

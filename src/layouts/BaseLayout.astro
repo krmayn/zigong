@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { asLocale, useTranslations, switchLocalePath } from '../i18n/utils';
-import { htmlLang, locales, type Locale } from '../i18n/ui';
+import { asLocale, useTranslations, switchLocalePath, localizedUrl } from '../i18n/utils';
+import { htmlLang, locales, routes, type Locale } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -11,16 +11,18 @@ interface Props {
   /** Accepted for compatibility; the design now uses a single site-wide accent. */
   accent?: string;
   ogImage?: string;
+  notFound?: boolean;
 }
 
 const locale = asLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, notFound } = Astro.props;
 
 const siteName = t('site.name');
 const pageTitle = title ? `${title} · ${t('site.name')} — zigong.fyi` : `${siteName} — zigong.fyi`;
 const desc = description ?? t('meta.defaultDescription');
 const path = Astro.url.pathname;
+const navPath = notFound ? localizedUrl(locale, routes.home) : path;
 
 // hreflang alternates: same page in every locale, plus x-default → English.
 const alternates = locales.map((l: Locale) => ({
@@ -35,6 +37,8 @@ const ogImageUrl = new URL(ogImage ?? '/og-default.svg', Astro.site).href;
 // Utility text stays on the system stack so site chrome paints immediately.
 const notoFamily: Record<Locale, string> = {
   en: '',
+  es: '',
+  fr: '',
   zh: '&family=Noto+Serif+SC:wght@500;600;700',
   ja: '&family=Noto+Serif+JP:wght@500;600;700',
   ko: '&family=Noto+Serif+KR:wght@500;600;700',
@@ -49,7 +53,7 @@ const fontHref = `https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
+    {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <!-- No-flash theme: set data-theme before paint. -->
     <script is:inline>
@@ -83,12 +87,12 @@ const fontHref = `https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Localized alternates -->
-    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {!notFound && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {!notFound && <link rel="alternate" hreflang="x-default" href={xDefault} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{t('skip.main')}</a>
-    <Nav locale={locale} currentPath={path} />
+    <Nav locale={locale} currentPath={navPath} />
     <main id="main">
       <slot />
     </main>

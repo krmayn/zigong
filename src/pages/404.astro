@@ -1,35 +1,82 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteLinks } from '../lib/navigation';
 import Hero from '../components/Hero.astro';
+import { defaultLocale, htmlLang, locales, routes, ui, type Locale } from '../i18n/ui';
+import { localizedUrl } from '../i18n/utils';
+
+const messages: Record<Locale, { title: string; heading: string; tagline: string; home: string }> = {
+  zh: { title: '页面未找到', heading: '这里没有页面', tagline: '你要找的页面也许已经移动，或者从未存在。', home: '返回首页' },
+  en: { title: 'Page not found', heading: 'Nothing here', tagline: 'The page you’re looking for may have moved, or never existed.', home: 'Back to the overview' },
+  ja: { title: 'ページが見つかりません', heading: 'ここにはページがありません', tagline: 'お探しのページは移動したか、もともと存在しないようです。', home: 'トップへ戻る' },
+  ko: { title: '페이지를 찾을 수 없습니다', heading: '여기에는 페이지가 없습니다', tagline: '찾으시는 페이지가 이동했거나 처음부터 없는 것 같습니다.', home: '처음으로' },
+  es: { title: 'Página no encontrada', heading: 'No hay ninguna página aquí', tagline: 'Puede que la página que buscas se haya movido. También es posible que nunca haya existido.', home: 'Volver al inicio' },
+  fr: { title: 'Page introuvable', heading: 'Cette page est introuvable', tagline: 'La page que vous cherchez a peut-être été déplacée ou n’a jamais existé.', home: 'Retour à l’accueil' },
+};
+
+const fallback = messages[defaultLocale];
+const defaults = siteLinks(defaultLocale);
+const languages = locales.map((locale) => {
+  const copy = ui[locale];
+  return {
+    locale,
+    lang: htmlLang[locale],
+    ...messages[locale],
+    copy,
+    homeUrl: localizedUrl(locale, routes.home),
+    navLinks: Object.fromEntries(siteLinks(locale).map((link,i) => [defaults[i].href,link])),
+  };
+});
 ---
 
-<BaseLayout title="页面未找到">
-  <Hero
-    eyebrow="404"
-    title="这里没有页面"
-    tagline="你要找的页面也许已经移动，或者从未存在。"
-  >
-    <a class="btn btn-primary" id="home-link" href="/">返回首页</a>
+<BaseLayout title={fallback.title} notFound>
+  <Hero eyebrow="404" title={fallback.heading} tagline={fallback.tagline}>
+    <a class="btn btn-primary" id="home-link" href="/">{fallback.home}</a>
   </Hero>
 </BaseLayout>
 
-<script is:inline>
-  // Chinese is the default at the root; localize for the /en/, /ja/, /ko/ prefixes.
+<script is:inline define:vars={{ languages }}>
+  // Static hosts serve the same 404 document at every missing URL.
   (function () {
-    var seg = window.location.pathname.split('/')[1];
-    var L = {
-      en: { lang: 'en', doc: 'Page not found · Zigong', title: 'Nothing here', tagline: 'The page you’re looking for may have moved, or never existed.', home: 'Back to the overview' },
-      ja: { lang: 'ja', doc: 'ページが見つかりません · 自貢', title: 'ここにはページがありません', tagline: 'お探しのページは移動したか、もともと存在しないようです。', home: 'トップへ戻る' },
-      ko: { lang: 'ko', doc: '페이지를 찾을 수 없습니다 · 쯔궁', title: '여기에는 페이지가 없습니다', tagline: '찾으시는 페이지가 이동했거나 처음부터 없는 것 같습니다.', home: '처음으로' },
-    };
-    var t = L[seg];
-    if (!t) return;
-    document.documentElement.setAttribute('lang', t.lang);
-    document.title = t.doc;
-    var set = function (sel, text) { var el = document.querySelector(sel); if (el) el.textContent = text; };
-    set('.hero-title', t.title);
-    set('.hero-tagline', t.tagline);
-    var home = document.getElementById('home-link');
-    if (home) { home.setAttribute('href', '/' + seg + '/'); home.textContent = t.home; }
+    const prefix = window.location.pathname.split('/')[1];
+    const locale = languages.find((entry) => entry.locale === prefix);
+    if (!locale) return;
+
+    function setText(selector, value) {
+      document.querySelectorAll(selector).forEach((element) => { element.textContent = value; });
+    }
+
+    function setAttribute(selector, attribute, value) {
+      document.querySelectorAll(selector).forEach((element) => element.setAttribute(attribute, value));
+    }
+
+    const { copy } = locale;
+    document.documentElement.lang = locale.lang;
+    document.title = `${locale.title} · ${copy['site.name']} — zigong.fyi`;
+    setText('.hero-title', locale.heading);
+    setText('.hero-tagline', locale.tagline);
+    setText('#home-link', locale.home);
+    setAttribute('#home-link, .brand', 'href', locale.homeUrl);
+    setText('.brand-name', copy['site.name']);
+    document.querySelector('.footer-name').firstChild.textContent = copy['site.name'];
+    setText('.footer-tagline', copy['site.tagline']);
+    setText('.site-footer .disclaimer', copy['footer.disclaimer']);
+    setText('.footer-meta span:last-child', copy['footer.builtBy']);
+    setText('.skip-link', copy['skip.main']);
+    setAttribute('.primary-nav, .nav-toggle, .footer-nav', 'aria-label', copy['nav.menu']);
+    setAttribute('.lang-switcher summary', 'aria-label', copy['lang.label']);
+    setAttribute('.theme-toggle', 'aria-label', copy['theme.toggle']);
+    setAttribute('.theme-toggle', 'title', copy['theme.toggle']);
+    const activeLanguage = document.querySelector(`.lang-switcher a[lang="${locale.locale}"]`);
+    document.querySelector('.lang-switcher a[aria-current]').removeAttribute('aria-current');
+    activeLanguage.setAttribute('aria-current', 'true');
+    setText('.lang-current', activeLanguage.textContent.trim());
+
+    document.querySelectorAll('.nav-links a, .footer-nav a').forEach((link) => {
+      const localized = locale.navLinks[link.getAttribute('href')];
+      if (!localized) return;
+      link.setAttribute('href', localized.href);
+      link.textContent = localized.label;
+    });
   })();
 </script>

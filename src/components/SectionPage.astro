@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteLinks } from '../lib/navigation';
 import Hero from './Hero.astro';
 import { asLocale, useTranslations } from '../i18n/utils';
 import { splitId, type PageEntry, type SectionKey } from '../lib/content';
@@ -23,6 +24,7 @@ const navKey: Record<SectionKey, keyof UI> = {
   industry: 'nav.industry',
   everyday: 'nav.everyday',
 };
+const archive = siteLinks(locale).find(link => link.key === 'archive')!;
 const sectionTitle = t(navKey[sectionKey]);
 
 const rendered = await Promise.all(
@@ -120,6 +122,9 @@ const tocLabel = t('toc.title');
           <section class="section-article" id={block.slug}>
             {i !== 0 && <h2 class="section-article-title">{block.entry.data.title}</h2>}
             <div class="prose"><block.Content /></div>
+            {sectionKey === 'heritage' && i === 0 && (
+              <p><a href={archive.href}>{t('archive.explore')} →</a></p>
+            )}
           </section>
         ))}
 

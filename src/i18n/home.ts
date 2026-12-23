@@ -41,7 +41,7 @@ export const home: Record<Locale, HomeContent> = {
     themesLabel: '从这里走近',
     themes: [
       { key: 'heritage', title: '历史遗产', blurb: '从中侏罗世的恐龙骨床，到千年井盐与十九世纪的千米深井——这座城市深远的时间。', place: '盐业历史博物馆', year: '2015' },
-      { key: 'culture', title: '文化', blurb: '自贡彩灯，既是节庆，也是一门活着的手艺与城市身份。', place: '彩灯公园', year: '2016' },
+      { key: 'culture', title: '文化', blurb: '自贡彩灯的手艺和节庆，以及说唱歌手GAI写进歌里的威远。', place: '彩灯公园', year: '2016' },
       { key: 'industry', title: '产业', blurb: '从古代凿井工程到今日工业——一座始终动手营生的城市。', place: '自贡城郊', year: '2018' },
       { key: 'everyday', title: '日常生活', blurb: '麻辣鲜香的盐帮菜、孩子的去处、街市的节奏——城市鲜活的一面。', place: '解放路', year: '2018' },
       { key: 'people', title: '店家与街巷', blurb: '构成这座城市的店家、手艺人与去处。', place: '华彩市集', year: '2026' },
@@ -66,7 +66,7 @@ export const home: Record<Locale, HomeContent> = {
     themesLabel: 'Ways in',
     themes: [
       { key: 'heritage', title: 'Heritage', blurb: 'From a Middle-Jurassic bonebed to a thousand years of well-salt and an 1830s kilometre-deep well — the city’s deep time.', place: 'Salt Industry History Museum (自贡市盐业历史博物馆)', year: '2015' },
-      { key: 'culture', title: 'Culture', blurb: 'The Zigong lanterns: a festival, yes, but also a living craft and a civic identity.', place: 'Colored Lantern Park (彩灯公园)', year: '2016' },
+      { key: 'culture', title: 'Culture', blurb: 'The craft behind Zigong’s lantern festival, and the Weiyuan that rapper GAI put into a song.', place: 'Colored Lantern Park (彩灯公园)', year: '2016' },
       { key: 'industry', title: 'Industry', blurb: 'From ancient drilling engineering to modern industry — a city that has always made its living by hand.', place: 'Outskirts of Zigong (自贡)', year: '2018' },
       { key: 'everyday', title: 'Everyday life', blurb: 'Fiery Salt-Gang cooking (盐帮菜), places for children, the rhythm of the market — the city as it is lived.', place: 'Jiefang Road (解放路)', year: '2018' },
       { key: 'people', title: 'People & places', blurb: 'The shops, makers, and places that make up the living city.', place: 'Colorful Market (华彩市集)', year: '2026' },
@@ -91,7 +91,7 @@ export const home: Record<Locale, HomeContent> = {
     themesLabel: 'ここから',
     themes: [
       { key: 'heritage', title: '遺産', blurb: '中期ジュラ紀の化石層から、千年の井戸塩、一八三〇年代の一キロ井戸まで——街の深い時間。', place: '塩業歴史博物館（えんぎょうれきしはくぶつかん）', year: '2015' },
-      { key: 'culture', title: '文化', blurb: '自貢のランタン。祭りであり、同時に生きた手仕事であり、街の自己像でもある。', place: '彩灯公園（さいとうこうえん）', year: '2016' },
+      { key: 'culture', title: '文化', blurb: '自貢のランタン祭りを支える手仕事と、ラッパーGAIが歌にした威遠。', place: '彩灯公園（さいとうこうえん）', year: '2016' },
       { key: 'industry', title: '産業', blurb: '古代の掘削技術から現代産業まで——つねに手で生計を立ててきた街。', place: '自貢郊外（じこうこうがい）', year: '2018' },
       { key: 'everyday', title: '暮らし', blurb: '辛く香り高い塩帮菜（えんぱんさい）、子どもの居場所、市場のリズム——生きられている街。', place: '解放路（かいほうろ）', year: '2018' },
       { key: 'people', title: '店と街の人', blurb: '生きた街を形づくる店・作り手・場所。', place: '華彩市集（かさいししゅう）', year: '2026' },
@@ -116,10 +116,60 @@ export const home: Record<Locale, HomeContent> = {
     themesLabel: '들어가기',
     themes: [
       { key: 'heritage', title: '유산', blurb: '중기 쥐라기 화석층에서 천 년의 우물 소금, 1830년대의 1킬로미터 우물까지 — 도시의 깊은 시간.', place: '소금업 역사박물관(自贡市盐业历史博物馆)', year: '2015' },
-      { key: 'culture', title: '문화', blurb: '쯔궁의 등불. 축제이자, 동시에 살아 있는 솜씨이며, 도시의 정체성이다.', place: '채등 공원(彩灯公园)', year: '2016' },
+      { key: 'culture', title: '문화', blurb: '쯔궁 등불 축제를 이어 온 손기술과 래퍼 GAI가 노래에 담은 웨이위안.', place: '채등 공원(彩灯公园)', year: '2016' },
       { key: 'industry', title: '산업', blurb: '고대의 굴착 기술부터 현대 산업까지 — 늘 손으로 생계를 꾸려 온 도시.', place: '쯔궁 외곽(自贡)', year: '2018' },
       { key: 'everyday', title: '일상', blurb: '얼얼하고 향 깊은 옌방차이(盐帮菜), 아이들의 공간, 시장의 리듬 — 살아가는 도시.', place: '제팡로(解放路)', year: '2018' },
       { key: 'people', title: '가게와 거리', blurb: '살아 있는 도시를 이루는 가게와 장인, 그리고 장소들.', place: '화차이 시장(华彩市集)', year: '2026' },
+    ],
+  },
+  es: {
+    lead: 'Más allá de la sal, los dinosaurios y los faroles, una ciudad del sur de Sichuan donde se sigue trabajando y haciendo vida.',
+    leadCaption: 'La ciudad se extiende desde el valle del río Fuxi (釜溪河) hacia las colinas. El casco antiguo, las fábricas y las torres de viviendas comparten el mismo paisaje.',
+    leadMeta: 'Centro de Zigong · Foto del autor, 2018',
+    strataLabel: 'Un corte a través del tiempo',
+    strata: [
+      { date: 'Hace 160 millones de años', label: 'Yacimiento de huesos del Jurásico medio', theme: 'heritage', anchor: '#dinosaurs' },
+      { date: '1835', label: 'El pozo Shenhai (燊海井) supera los mil metros', theme: 'heritage', anchor: '#salt' },
+      { date: '1939', label: 'Zigong se constituye como ciudad', theme: 'heritage', anchor: '#salt' },
+      { date: 'Hoy', label: 'Una ciudad que sigue produciendo y viviendo', theme: 'everyday' },
+    ],
+    overview: [
+      'A Zigong (自贡) se la suele despachar con una frase: «capital de la sal», «tierra de dinosaurios», «ciudad de los faroles». Todas son ciertas y todas se quedan cortas. Una ciudad es la profundidad de un pozo de salmuera, el ritmo de un taller, el vapor que sale de un local de fideos al amanecer y la gente que vive entre todo ello.',
+      'Lo singular de Zigong es que tiempos muy distintos se superponen en un mismo suelo. Allí están los huesos de dinosaurios de hace más de cien millones de años, casi dos milenios de extracción de salmuera, un pozo de un kilómetro excavado en el siglo XIX, la industria pesada del XX y las fábricas, los mercados y las calles de hoy. Esas capas siguen coexistiendo.',
+      'Este sitio mira de cerca cómo el pasado dio forma al presente de Zigong y cómo el trabajo y la vida cotidiana mantienen viva la ciudad.',
+    ],
+    themesLabel: 'Por dónde empezar',
+    themes: [
+      { key: 'heritage', title: 'Patrimonio', blurb: 'Del yacimiento del Jurásico medio a la sal de pozo y las perforaciones de un kilómetro del siglo XIX.', place: 'Museo de Historia de la Industria Salinera (自贡市盐业历史博物馆)', year: '2015' },
+      { key: 'culture', title: 'Cultura', blurb: 'El oficio detrás del festival de los faroles de Zigong y el Weiyuan que el rapero GAI llevó a una canción.', place: 'Parque de los Faroles (彩灯公园)', year: '2016' },
+      { key: 'industry', title: 'Industria', blurb: 'De las antiguas técnicas de perforación a las fábricas actuales, una ciudad que se gana la vida fabricando.', place: 'Afueras de Zigong', year: '2018' },
+      { key: 'everyday', title: 'Vida cotidiana', blurb: 'La cocina picante de los salineros (盐帮菜), los lugares para los niños y el ritmo de los mercados.', place: 'Calle Jiefang (解放路)', year: '2018' },
+      { key: 'people', title: 'Gente y lugares', blurb: 'Los comercios, los artesanos y los lugares que dan forma a la ciudad.', place: 'Mercado Huacai (华彩市集)', year: '2026' },
+    ],
+  },
+  fr: {
+    lead: 'Au-delà du sel, des dinosaures et des lanternes, une ville du sud du Sichuan où l’on continue de travailler et de vivre.',
+    leadCaption: 'La ville s’étend de la vallée du Fuxi (釜溪河) vers les collines. Les vieilles rues, les usines et les tours d’habitation se côtoient dans le même paysage.',
+    leadMeta: 'Centre de Zigong · Photo de l’auteur, 2018',
+    strataLabel: 'Une coupe dans le temps',
+    strata: [
+      { date: 'Il y a 160 millions d’années', label: 'Gisement d’ossements du Jurassique moyen', theme: 'heritage', anchor: '#dinosaurs' },
+      { date: '1835', label: 'Le puits de Shenhai (燊海井) dépasse les mille mètres', theme: 'heritage', anchor: '#salt' },
+      { date: '1939', label: 'Zigong acquiert le statut de ville', theme: 'heritage', anchor: '#salt' },
+      { date: 'Aujourd’hui', label: 'Une ville où l’on travaille et où l’on vit', theme: 'everyday' },
+    ],
+    overview: [
+      'On résume souvent Zigong (自贡) en quelques mots : « capitale du sel », « pays des dinosaures », « ville des lanternes ». Chaque surnom dit vrai et laisse échapper l’essentiel. Une ville, c’est la profondeur d’un puits de saumure, la cadence d’un atelier, la vapeur qui monte d’un bol de nouilles à l’aube et les gens qui vivent au milieu de tout cela.',
+      'Ce qui frappe ici, c’est que des époques si différentes se superposent sur un même sol. Des ossements de dinosaures vieux de plus de cent millions d’années, près de deux millénaires d’extraction de saumure, un puits d’un kilomètre creusé au XIXe siècle, l’industrie lourde du XXe, et les usines, les marchés et les rues d’aujourd’hui. Ces couches coexistent encore.',
+      'Ce site observe de près la manière dont le passé a façonné Zigong et dont le travail et la vie quotidienne continuent de faire vivre la ville.',
+    ],
+    themesLabel: 'Par où commencer',
+    themes: [
+      { key: 'heritage', title: 'Patrimoine', blurb: 'Des ossements du Jurassique moyen aux puits salins et aux forages d’un kilomètre du XIXe siècle.', place: 'Musée de l’histoire de l’industrie du sel (自贡市盐业历史博物馆)', year: '2015' },
+      { key: 'culture', title: 'Culture', blurb: 'Le travail des artisans du festival des lanternes de Zigong et le Weiyuan que le rappeur GAI a mis en chanson.', place: 'Parc des lanternes (彩灯公园)', year: '2016' },
+      { key: 'industry', title: 'Industrie', blurb: 'Des anciennes techniques de forage aux usines actuelles, une ville qui vit de ce qu’elle fabrique.', place: 'Périphérie de Zigong', year: '2018' },
+      { key: 'everyday', title: 'Vie quotidienne', blurb: 'La cuisine relevée des sauniers (盐帮菜), les lieux où vont les enfants et le rythme des marchés.', place: 'Rue Jiefang (解放路)', year: '2018' },
+      { key: 'people', title: 'Gens et lieux', blurb: 'Les boutiques, les artisans et les lieux qui donnent à la ville son caractère.', place: 'Marché Huacai (华彩市集)', year: '2026' },
     ],
   },
 };

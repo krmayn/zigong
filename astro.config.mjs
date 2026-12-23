@@ -4,16 +4,16 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // zigong.fyi — an independent, unofficial portrait of the living city of Zigong.
-// Chinese is the authoritative version, served at the root; en / ja / ko are
+// Chinese is the authoritative version, served at the root; en / ja / ko / es / fr are
 // translations under prefixed paths.
 export default defineConfig({
   site: 'https://zigong.fyi',
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'zh',
-    locales: ['zh', 'en', 'ja', 'ko'],
+    locales: ['zh', 'en', 'ja', 'ko', 'es', 'fr'],
     routing: {
-      // Chinese stays unprefixed at the root (zigong.fyi/); others at /en/, /ja/, /ko/.
+      // Chinese stays unprefixed at the root (zigong.fyi/); other locales have a prefix.
       prefixDefaultLocale: false,
       redirectToDefaultLocale: false,
     },
@@ -21,7 +21,7 @@ export default defineConfig({
   // The themes are now long-scroll section pages (heritage / culture / industry
   // / everyday); each topic essay lives inside its section and is reached via an
   // anchor. Redirect the old standalone essay URLs (and the legacy /zh/* URLs)
-  // to those anchors, in every locale, and retire the Visit page.
+  // to those anchors and retire the Visit page.
   redirects: {
     '/zh/': '/',
     // Legacy /zh/* essay URLs → final section anchors.
@@ -44,6 +44,16 @@ export default defineConfig({
     '/en/lantern-festival/': '/en/culture/#lantern-festival',
     '/en/tech/': '/en/industry/#tech',
     '/en/kids/': '/en/everyday/#kids',
+    '/es/salt/': '/es/heritage/#salt',
+    '/es/dinosaurs/': '/es/heritage/#dinosaurs',
+    '/es/lantern-festival/': '/es/culture/#lantern-festival',
+    '/es/tech/': '/es/industry/#tech',
+    '/es/kids/': '/es/everyday/#kids',
+    '/fr/salt/': '/fr/heritage/#salt',
+    '/fr/dinosaurs/': '/fr/heritage/#dinosaurs',
+    '/fr/lantern-festival/': '/fr/culture/#lantern-festival',
+    '/fr/tech/': '/fr/industry/#tech',
+    '/fr/kids/': '/fr/everyday/#kids',
     // Japanese essay URLs → section anchors.
     '/ja/salt/': '/ja/heritage/#salt',
     '/ja/dinosaurs/': '/ja/heritage/#dinosaurs',
@@ -67,7 +77,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'zh',
-        locales: { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' },
+        locales: { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr' },
       },
     }),
   ],

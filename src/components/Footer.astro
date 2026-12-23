@@ -1,6 +1,8 @@
 ---
-import { useTranslations, localizedUrl } from '../i18n/utils';
-import { routes, type Locale } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { type Locale } from '../i18n/ui';
+
+import { siteLinks } from '../lib/navigation';
 
 interface Props {
   locale: Locale;
@@ -9,14 +11,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
 
-const footerLinks = [
-  { slug: routes.heritage, label: t('nav.heritage') },
-  { slug: routes.culture, label: t('nav.culture') },
-  { slug: routes.industry, label: t('nav.industry') },
-  { slug: routes.everyday, label: t('nav.everyday') },
-  { slug: routes.people, label: t('nav.people') },
-  { slug: routes.about, label: t('nav.about') },
-].map((l) => ({ ...l, href: localizedUrl(locale, l.slug) }));
+const footerLinks = siteLinks(locale);
 ---
 
 <footer class="site-footer">
@@ -28,7 +23,6 @@ const footerLinks = [
       </div>
       <nav class="footer-nav" aria-label={t('nav.menu')}>
         {footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
-        <a href="/archive/">{{ zh: '历史档案', en: 'Historical archive', ja: '歴史資料', ko: '역사 자료', es: 'Archivo histórico', fr: 'Archives historiques' }[locale]}</a>
       </nav>
     </div>
 

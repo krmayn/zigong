@@ -12,7 +12,7 @@ export function splitId(id: string): { locale: Locale; slug: string } {
 
 /**
  * Themes are long-scroll "section" pages: each one composes one or more topic
- * essays (kept as separate MDX files, ×4 locales) into a single page with a
+ * essays (kept as separate MDX files for every locale) into a single page with a
  * sticky table of contents. The first member is the section's intro and flows
  * straight under the hero; later members render as anchored sub-sections whose
  * slug doubles as the in-page anchor (so old `/salt/` URLs redirect to
@@ -30,7 +30,7 @@ export interface SectionDef {
 
 export const sections: SectionDef[] = [
   { key: 'heritage', members: ['heritage', 'salt', 'dinosaurs'] },
-  { key: 'culture', members: ['lantern-festival'] },
+  { key: 'culture', members: ['lantern-festival', 'gai'] },
   { key: 'industry', members: ['tech'] },
   { key: 'everyday', members: ['kids'] },
 ];

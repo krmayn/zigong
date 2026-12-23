@@ -12,6 +12,7 @@ function switchReading(mode, display) {
     .find(el => el.getBoundingClientRect().bottom > 115)
   const top = anchor?.getBoundingClientRect().top
   display(mode)
+  document.dispatchEvent(new CustomEvent('readingchange', { detail: mode }))
   const url = new URL(location.href)
   url.searchParams.set('view', mode)
   history.replaceState(null, '', url)

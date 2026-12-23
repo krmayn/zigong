@@ -1,10 +1,10 @@
 // Central UI-string dictionary for site chrome (nav, footer, buttons, labels).
 // Page *content* lives in MDX collections / home.ts; this is only the chrome.
 //
-// Localization discipline (see CLAUDE.md): every key MUST exist in all four
-// locales. Chinese is the authoritative version; add zh, en, ja, ko together.
+// Localization discipline (see CLAUDE.md): every key MUST exist in all supported
+// locales. Chinese is the authoritative version; update all locales together.
 
-export const locales = ['zh', 'en', 'ja', 'ko'] as const;
+export const locales = ['zh', 'en', 'ja', 'ko', 'es', 'fr'] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'zh';
@@ -14,6 +14,8 @@ export const languageNames: Record<Locale, string> = {
   en: 'English',
   ja: '日本語',
   ko: '한국어',
+  es: 'Español',
+  fr: 'Français',
 };
 
 // BCP-47 codes for <html lang> and hreflang.
@@ -22,6 +24,8 @@ export const htmlLang: Record<Locale, string> = {
   en: 'en',
   ja: 'ja',
   ko: 'ko',
+  es: 'es',
+  fr: 'fr',
 };
 
 // Theme route slugs ('' = the Overview / home). Some themes currently point at
@@ -45,6 +49,8 @@ export type UI = {
   'nav.industry': string;
   'nav.everyday': string;
   'nav.people': string;
+  'nav.archive': string;
+  'archive.explore': string;
   'nav.about': string;
   'nav.menu': string;
   'toc.title': string;
@@ -68,6 +74,8 @@ export const ui: Record<Locale, UI> = {
     'nav.industry': '产业',
     'nav.everyday': '日常生活',
     'nav.people': '店家与街巷',
+    'nav.archive': '历史档案',
+    'archive.explore': '查阅自贡历史档案中的原始文献、照片与地图',
     'nav.about': '关于',
     'nav.menu': '菜单',
     'toc.title': '本页目录',
@@ -91,6 +99,8 @@ export const ui: Record<Locale, UI> = {
     'nav.industry': 'Industry',
     'nav.everyday': 'Everyday life',
     'nav.people': 'People & places',
+    'nav.archive': 'Archive',
+    'archive.explore': 'Explore original documents, photographs and maps in the historical archive',
     'nav.about': 'About',
     'nav.menu': 'Menu',
     'toc.title': 'On this page',
@@ -114,6 +124,8 @@ export const ui: Record<Locale, UI> = {
     'nav.industry': '産業',
     'nav.everyday': '暮らし',
     'nav.people': '店と街の人',
+    'nav.archive': '歴史資料',
+    'archive.explore': '歴史資料で自貢の原史料・写真・地図を見る',
     'nav.about': 'このサイトについて',
     'nav.menu': 'メニュー',
     'toc.title': 'このページの目次',
@@ -137,6 +149,8 @@ export const ui: Record<Locale, UI> = {
     'nav.industry': '산업',
     'nav.everyday': '일상',
     'nav.people': '가게와 거리',
+    'nav.archive': '역사 자료',
+    'archive.explore': '역사 자료에서 쯔궁의 원문 자료, 사진, 지도 보기',
     'nav.about': '소개',
     'nav.menu': '메뉴',
     'toc.title': '이 페이지 내용',
@@ -150,5 +164,55 @@ export const ui: Record<Locale, UI> = {
     'footer.sources': '출처',
     'meta.defaultDescription':
       '중국 쯔궁을 들여다보는 독립적·비공식 시도 — 소금과 공룡의 깊은 역사, 등불 문화, 산업, 그리고 일상을 담은, 살아 있는 도시의 초상.',
+  },
+  es: {
+    'site.name': 'Zigong',
+    'site.tagline': 'Entender una ciudad china a través de su pasado, su trabajo y su vida cotidiana.',
+    'nav.overview': 'Panorama',
+    'nav.heritage': 'Patrimonio',
+    'nav.culture': 'Cultura',
+    'nav.industry': 'Industria',
+    'nav.everyday': 'Vida cotidiana',
+    'nav.people': 'Gente y lugares',
+    'nav.archive': 'Archivo',
+    'archive.explore': 'Consultar documentos, fotografías y mapas en el archivo histórico',
+    'nav.about': 'Acerca del sitio',
+    'nav.menu': 'Menú',
+    'toc.title': 'En esta página',
+    'lang.label': 'Idioma',
+    'theme.toggle': 'Alternar el modo oscuro',
+    'skip.main': 'Saltar al contenido principal',
+    'footer.disclaimer':
+      'Este proyecto independiente y no oficial busca comprender y retratar la ciudad de Zigong. No tiene vínculos, acuerdos de colaboración ni el respaldo de la ciudad de Zigong, de ningún organismo público ni de ninguna empresa.',
+    'footer.disclaimerShort': 'Proyecto independiente y no oficial, sin vínculos con gobiernos ni empresas.',
+    'footer.builtBy': 'Nació de la curiosidad por una ciudad.',
+    'footer.sources': 'Fuentes',
+    'meta.defaultDescription':
+      'Un retrato independiente y no oficial de Zigong, China, a través de su larga historia de sal y dinosaurios, su cultura de los faroles, su industria y su vida cotidiana.',
+  },
+  fr: {
+    'site.name': 'Zigong',
+    'site.tagline': 'Comprendre une ville chinoise à travers son passé, son travail et son quotidien.',
+    'nav.overview': 'Vue d’ensemble',
+    'nav.heritage': 'Patrimoine',
+    'nav.culture': 'Culture',
+    'nav.industry': 'Industrie',
+    'nav.everyday': 'Vie quotidienne',
+    'nav.people': 'Gens et lieux',
+    'nav.archive': 'Archives',
+    'archive.explore': 'Consulter les documents, photographies et cartes des archives historiques',
+    'nav.about': 'À propos',
+    'nav.menu': 'Menu',
+    'toc.title': 'Sur cette page',
+    'lang.label': 'Langue',
+    'theme.toggle': 'Basculer le mode sombre',
+    'skip.main': 'Aller au contenu principal',
+    'footer.disclaimer':
+      'Ce projet indépendant et non officiel cherche à comprendre et à dépeindre la ville de Zigong. Il n’est lié à la ville de Zigong, à aucun organisme public ni à aucune entreprise, et ne bénéficie de leur soutien ni de leur approbation.',
+    'footer.disclaimerShort': 'Projet indépendant et non officiel, sans lien avec un gouvernement ou une entreprise.',
+    'footer.builtBy': 'Né de la curiosité pour une ville.',
+    'footer.sources': 'Sources',
+    'meta.defaultDescription':
+      'Un portrait indépendant et non officiel de Zigong, en Chine, à travers sa longue histoire de sel et de dinosaures, sa culture des lanternes, son industrie et son quotidien.',
   },
 };
