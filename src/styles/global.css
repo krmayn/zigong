@@ -323,3 +323,19 @@ figcaption {
 }
 .text-center { text-align: center; }
 main { flex: 1 0 auto; }
+
+/* Give the narrow school portrait a side caption without enlarging the print. */
+.prose figure.school-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: end;
+}
+.prose .school-portrait figcaption {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+@media (max-width: 38rem) {
+  .prose figure.school-portrait { display: block; }
+  .prose .school-portrait figcaption { border: 0; padding: 0; }
+}
