@@ -1,0 +1,39 @@
+---
+import { asLocale } from '../i18n/utils';
+import { film } from '../i18n/saltworks';
+
+const copy = film[asLocale(Astro.currentLocale)];
+const photos = [10, 26, 32, 18, 34, 20];
+---
+<figure id="saltworks">
+  <video controls playsinline preload="none" poster="/films/pans.jpg"
+    width="1024" height="576" aria-label={copy.title} aria-describedby="film-caption"
+    src="/films/saltworks.mp4">
+    <a href="/films/saltworks.mp4">{copy.watch}</a>
+  </video>
+  <figcaption id="film-caption">
+    <strong>{copy.title}</strong>
+    {copy.caption}
+    <details>
+      <summary>{copy.photos} · Yangtse Corporation, University of Bristol</summary>
+      <div class="stills">
+        {photos.map(id => (
+          <a href={`/archive/gallery/yc-s${id}.jpg`}>
+            <img src={`/archive/gallery/yc-s${id}.jpg`} alt="" loading="lazy" />
+            YC-s{id}
+          </a>
+        ))}
+      </div>
+    </details>
+  </figcaption>
+</figure>
+<style>
+  figure { scroll-margin-top: 8.5rem; margin-bottom: 2rem; }
+  video { width: 100%; aspect-ratio: 16/9; background: var(--night); }
+  strong { display: block; color: var(--text-strong); font-size: 1rem; margin-block: 0.85rem 0.25rem; }
+  summary { cursor: pointer; color: var(--accent-deep); padding-block: 0.65rem; }
+  .stills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+  img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 0.25rem; }
+  @media (max-width: 40rem) { .stills { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 64rem) { figure { scroll-margin-top: 5rem; } }
+</style>

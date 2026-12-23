@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteLinks } from '../lib/navigation';
 import Hero from './Hero.astro';
+import Saltworks from './Saltworks.astro';
 import { asLocale, useTranslations } from '../i18n/utils';
 import { splitId, type PageEntry, type SectionKey } from '../lib/content';
 import type { UI } from '../i18n/ui';
@@ -121,6 +122,7 @@ const tocLabel = t('toc.title');
         {rendered.map((block, i) => (
           <section class="section-article" id={block.slug}>
             {i !== 0 && <h2 class="section-article-title">{block.entry.data.title}</h2>}
+            {block.slug === "salt" && <Saltworks />}
             <div class="prose"><block.Content /></div>
             {sectionKey === 'heritage' && i === 0 && (
               <p><a href={archive.href}>{t('archive.explore')} →</a></p>

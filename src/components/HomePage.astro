@@ -4,9 +4,12 @@ import { asLocale, useTranslations, localizedUrl } from '../i18n/utils';
 import { routes } from '../i18n/ui';
 import { home, type ThemeKey } from '../i18n/home';
 
+import { film } from '../i18n/saltworks';
+
 const locale = asLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const content = home[locale];
+const copy = film[locale];
 
 const slugByKey: Record<ThemeKey, string> = {
   heritage: routes.heritage,
@@ -27,21 +30,26 @@ const imageByKey: Record<ThemeKey, string> = {
 
 <BaseLayout>
   <header class="home-hero">
-    <figure class="hero-image">
-      <img
-        src="/images/overview/cityscape-pano.jpg"
-        alt={content.leadCaption}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <figcaption>{content.leadMeta}</figcaption>
-    </figure>
-
+    <video class="hero-film" aria-hidden="true" muted loop playsinline preload="none"
+      poster="/films/river.jpg" data-src="/films/river-loop.mp4"></video>
+    <button class="motion" type="button" hidden aria-label={copy.play}
+      data-play={copy.play} data-pause={copy.pause}>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M5 2 18 10 5 18Z" />
+        <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z" />
+      </svg>
+    </button>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-copy">
-      <p class="hero-kicker">zigong.fyi</p>
       <h1>{t('site.name')}</h1>
       <p class="hero-lead">{content.lead}</p>
+      <a class="watch" href={localizedUrl(locale, routes.heritage) + '#saltworks'}>
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+          <path d="M1 1L13 8 1 15Z" />
+        </svg>
+        <span>{copy.watch}</span>
+        <small>3D · 0:26</small>
+      </a>
     </div>
   </header>
 
@@ -68,6 +76,11 @@ const imageByKey: Record<ThemeKey, string> = {
       <div class="prose overview">
         {content.overview.map((p) => <p>{p}</p>)}
       </div>
+      <figure class="cityscape">
+        <img src="/images/overview/cityscape-pano.jpg" alt={content.leadCaption}
+          width="2000" height="925" loading="lazy" />
+        <figcaption>{content.leadMeta}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -113,26 +126,47 @@ const imageByKey: Record<ThemeKey, string> = {
     background: var(--night);
     isolation: isolate;
   }
-  .hero-image,
-  .hero-image img {
+  .hero-film {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: 56% 54%;
+    background: center / cover url('/films/river.jpg');
   }
-  .hero-image img { object-fit: cover; object-position: 50% 52%; }
-  .hero-image figcaption {
+  .cityscape { grid-column: 1 / -1; }
+  .motion {
     position: absolute;
-    right: var(--gutter);
-    bottom: 1.1rem;
     z-index: 3;
-    margin: 0;
-    padding: 0.3rem 0.5rem;
-    color: rgba(255, 255, 255, 0.9);
-    background: rgba(10, 21, 24, 0.68);
-    font-size: 0.74rem;
-    letter-spacing: 0.04em;
+    right: var(--gutter);
+    bottom: 1.25rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #fffaf09c;
+    color: #fffaf0;
+    background: #07121688;
+    cursor: pointer;
   }
+  .motion svg { margin: auto; }
+  .motion:hover { background: var(--night); }
+  .motion .pause, .motion.playing .play { display: none; }
+  .motion.playing .pause { display: block; }
+  .watch {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.7rem;
+    margin-top: 1rem;
+    text-decoration: none;
+    font: 600 0.94rem/1.4 var(--font-utility);
+  }
+  .watch, .watch:hover, .watch:visited { color: #fffaf0; }
+  .watch:hover span { text-decoration: underline; text-underline-offset: 0.3em; }
+  .watch svg { color: #f2be64; flex-shrink: 0; }
+  .watch small { white-space: nowrap; font-size: 0.8rem; font-weight: 450; }
+  .watch:focus-visible, .motion:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   .hero-shade {
     position: absolute;
     inset: 0;
@@ -144,18 +178,10 @@ const imageByKey: Record<ThemeKey, string> = {
   .hero-copy {
     position: absolute;
     left: max(var(--gutter), calc((100% - var(--container-wide)) / 2 + var(--gutter)));
-    bottom: clamp(3.5rem, 10vw, 7.5rem);
+    bottom: clamp(3.5rem, 7vw, 6rem);
     z-index: 2;
     width: min(47rem, calc(100% - var(--gutter) * 2));
     color: #fffaf0;
-  }
-  .hero-kicker {
-    margin-bottom: 0.5rem;
-    font-family: var(--font-utility);
-    font-size: 0.74rem;
-    font-weight: 650;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
   }
   .hero-copy h1 {
     color: inherit;
@@ -344,7 +370,7 @@ const imageByKey: Record<ThemeKey, string> = {
     }
     .hero-copy { bottom: 4.5rem; }
     .hero-copy h1 { font-size: clamp(4.2rem, 24vw, 8rem); }
-    .hero-image figcaption { right: var(--gutter); left: var(--gutter); width: fit-content; }
+    .watch { font-size: 0.88rem; gap: 0.5rem; }
     .strata-inner,
     .home-intro-grid,
     .theme-heading { grid-template-columns: 1fr; gap: 1rem; }
@@ -358,3 +384,47 @@ const imageByKey: Record<ThemeKey, string> = {
     .theme-people img { aspect-ratio: 4 / 3; }
   }
 </style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.hero-film')!;
+  const toggle = document.querySelector<HTMLButtonElement>('.motion')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  let enabled = !reduced.matches && !connection?.saveData;
+  let visible = false;
+
+  function syncPlayback() {
+    if (enabled && visible && !document.hidden) {
+      if (!video.src) video.src = video.dataset.src!;
+      video.muted = true;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') enabled = false;
+      });
+    } else {
+      video.pause();
+    }
+  }
+
+  function updateButton() {
+    toggle.classList.toggle('playing', !video.paused);
+    toggle.setAttribute('aria-label', video.paused ? toggle.dataset.play! : toggle.dataset.pause!);
+  }
+
+  video.addEventListener('play', updateButton);
+  video.addEventListener('pause', updateButton);
+  video.addEventListener('error', () => { toggle.hidden = true; });
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    enabled = video.paused;
+    syncPlayback();
+  });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) enabled = false;
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(video);
+</script>
